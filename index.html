@@ -2673,7 +2673,7 @@ renderDeck();
 .qsub .chips{display:flex;flex-wrap:wrap;gap:8px}
 .qsub .chips button{border:1px solid #d9d9d5;background:#fff;border-radius:999px;padding:9px 14px;font:600 .9rem "Inter",sans-serif;color:#0d0d0d;cursor:pointer}
 .qsub .chips button[aria-pressed=true]{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
-.qsub label.ck{display:flex;align-items:center;gap:8px;font:500 .92rem "Inter",sans-serif;cursor:pointer}
+.qsub label.ck{text-transform:none!important;letter-spacing:0!important;color:#0d0d0d!important;display:flex;align-items:center;gap:8px;font:500 .92rem "Inter",sans-serif;cursor:pointer}
 .qsub label.ck input{width:18px;height:18px;accent-color:#d8402f}
 .qsub input[type=text]{width:100%;border:1px solid #d9d9d5;border-radius:12px;padding:11px 12px;font:16px "Inter",sans-serif;background:#fff}
 .qsub small{color:#6b6b68;font:400 .84rem/1.4 "Inter",sans-serif}
@@ -2720,7 +2720,7 @@ function renderSub(){
   const og=$("#qs-org");if(og)og.oninput=()=>{ST.org=og.value};
 }
 const durTxt2=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return H+" h"+(M?" "+M:"")};
-function blocks(h){if(h<=1.5)return null;const n=Math.ceil(h/1.5);return n+" bloques de unos "+durTxt2(h/n)+" con pausas cortas"}
+function blocks(h){if(h<=1.5)return null;const n=Math.ceil(h/1.5);return n+" bloques de "+durTxt2(h/n)+" aprox., con pausas cortas"}
 window.extraQuoteLines=(seg,h)=>{const L=[];const b=blocks(h);if(b)L.push(["Cómo se toca",b]);
   if(seg==="evento"&&ST.kind)L.push(["Evento",KINDS[ST.kind]+(ST.kind==="boda"&&ST.mom.size?" · "+[...ST.mom].join(", "):"")]);
   if(seg==="bar"&&ST.freq!=="una")L.push(["Fechas",FREQ[ST.freq]+" · precio de paquete a convenir"]);
