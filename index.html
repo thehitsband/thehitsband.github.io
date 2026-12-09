@@ -1419,9 +1419,9 @@ body.pv .abar{transform:translate(-50%,140%)!important}
 
   <div class="ns-stats">
     <div><b>2013</b><span>Año de fundación</span></div>
-    <div><b>137</b><span>Canciones en el repertorio actual</span></div>
-    <div><b>5</b><span>Formatos, del dúo a la banda completa</span></div>
-    <div><b>2</b><span>Territorios: Quito y Galápagos</span></div>
+    <div><b>19</b><span>Músicos académicos en la estructura</span></div>
+    <div><b>34</b><span>Tributos ya montados</span></div>
+    <div><b>865</b><span>Canciones en biblioteca, 7 géneros</span></div>
   </div>
 
   <div class="ns-grid">
@@ -1432,12 +1432,13 @@ body.pv .abar{transform:translate(-50%,140%)!important}
       <p>Entre diciembre de 2022 y marzo de 2025 The Hits armó una formación en San Cristóbal, Galápagos, y fue considerada la mejor banda comercial de las islas dentro del mercado de eventos.</p>
       <p>Su trabajo fue reconocido por el Municipio de San Cristóbal y por el Consejo de Gobierno del Régimen Especial de Galápagos.</p></article>
     <article class="ns-card"><span class="eyebrow">Formación</span><h3>Músicos académicos</h3>
-      <p>Los integrantes vienen de la Universidad de Las Américas (UDLA), la Universidad San Francisco de Quito, la Universidad Hemisferios y el Instituto Superior de Arte de Cuba. Jazz, performance y producción musical, aplicados al show en vivo.</p></article>
+      <p>Nuestros músicos vienen de la Universidad de Las Américas (UDLA), la Universidad San Francisco de Quito (USFQ), la Universidad Hemisferios, Berklee College of Music y el Instituto Superior de Arte de Cuba. Jazz, performance y producción musical, aplicados al show en vivo.</p></article>
+    <article class="ns-card dark"><span class="eyebrow">Testimonio</span><h3>“Es la mejor banda comercial que han tenido las islas. Tocan desde chicha hasta rock clásico.”</h3><p>Rolando Caiza, alcalde del cantón San Cristóbal, Galápagos.</p><p>Nos hemos presentado en municipios, universidades, hoteles, restaurantes y escenarios de Quito, Guayaquil y Galápagos.</p></article>
     <article class="ns-card"><span class="eyebrow">Qué tocamos</span><h3>Repertorios</h3>
       <ul class="ns-list"><li>Rock y pop en inglés y en español.</li><li>Clásicos de los 70 y 80.</li><li>Tropical y música para bailar.</li><li>Tributos y homenajes a más de 30 artistas: Soda Stereo, Maná, Queen, The Beatles, Arjona, Coldplay y muchos más.</li><li>Setlist a medida para cada evento.</li></ul></article>
     <article class="ns-card red"><span class="eyebrow">Cotiza</span><h3>¿Tienes un evento?</h3>
       <p>Arma tu show en 4 pasos y mira el precio al instante.</p>
-      <a class="btn solid" href="#/arma" onclick="if(window.openQuote){event.preventDefault();openQuote()}">Cotizar mi evento</a></article>
+      <a class="btn solid" href="#/arma">Cotizar mi evento</a> <a class="btn ghost" href="dossier/The-Hits-Dossier.pdf" download style="margin-top:8px">⬇ Dossier (PDF)</a></article>
   </div>
 </div></section>
 </div>
@@ -1525,11 +1526,10 @@ body.pv .abar{transform:translate(-50%,140%)!important}
 
 <div class="screen" data-screen="videos"><div class="sbar wrap"><span class="navb"><button class="back" type="button" onclick="goBack()">← Atrás</button><a class="homel" href="#/">Inicio</a></span></div><section id="videos"><div class="wrap">
   <div class="head"><span class="eyebrow">Multimedia</span><h2>Videos</h2></div><nav class="mtabs"><a class="on" href="#/videos">Videos</a><a href="#/fotos">Fotos</a></nav>
-  <div class="vfeat">
-    <div class="vplayer yt" data-yt="CW2QZ-qvUuw"><img class="ytp" loading="lazy" src="video/mana/poster.jpg" alt=""><button class="vbig" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
-    <div class="vinfo"><span class="eyebrow">Video completo · en vivo</span><strong>Tributo a Maná</strong><span>Resumen del show · <a href="https://www.youtube.com/watch?v=CW2QZ-qvUuw" target="_blank" rel="noopener">¿no carga? míralo en YouTube</a></span></div>
-  </div>
-  
+  <p class="lede" style="margin-top:6px">Shows en vivo, tributos y covers de The Hits. Toca cualquier video para verlo aquí mismo.</p>
+  <div class="ytf" id="ytf" role="group" aria-label="Filtrar videos"><button data-c="all" aria-pressed="true">Todos</button><button data-c="en vivo" aria-pressed="false">En vivo</button><button data-c="tributos" aria-pressed="false">Tributos</button><button data-c="covers" aria-pressed="false">Covers</button></div>
+  <div class="ytg" id="ytg"></div>
+  <p class="note" style="margin-top:18px"><a href="https://www.youtube.com/@TheHitsBand.Oficial" target="_blank" rel="noopener">Ver el canal completo de The Hits en YouTube →</a></p>
 </div></section></div>
 
 <div class="screen" data-screen="fotos"><div class="sbar wrap"><span class="navb"><button class="back" type="button" onclick="goBack()">← Atrás</button><a class="homel" href="#/">Inicio</a></span></div><section id="fotos"><div class="wrap">
@@ -1542,8 +1542,8 @@ body.pv .abar{transform:translate(-50%,140%)!important}
   <nav class="asteps" aria-label="Pasos"><a href="#/arma/evento" data-s="evento"><i>1</i><span>Formato</span></a><a href="#/arma/calendario" data-s="calendario"><i>2</i><span>Fecha</span></a><a href="#/arma/repertorio" data-s="repertorio"><i>3</i><span>Setlist</span></a><a href="#/arma/cotizar" data-s="cotizar"><i>4</i><span>Tu show</span></a></nav>
   <div class="aview" id="aview"><div class="aform" id="qform">
   <section class="astep" id="evento"><header><i>01</i><h3>Evento y formato</h3></header>
-    <div class="f"><span class="l">Tipo de evento</span><div class="seg cards c3" id="q-seg"><button data-v="bar" aria-pressed="false"><strong>Bar · Restaurante</strong><span>Shows en vivo para tu local</span></button><button data-v="evento" aria-pressed="true"><strong>Corporativo · Bodas · Fiestas privadas</strong><span>Tu evento, tu música</span></button><button data-v="gob" aria-pressed="false"><strong>Institucional · Municipal · Gubernamental</strong><span>Proforma formal con RUC</span></button></div><div id="q-sub" class="qsub"></div></div>
-    <div class="f"><span class="l">Formato de banda</span><div class="seg cards c5" id="q-fmt"><button data-v="duo" aria-pressed="false"><strong>Dúo</strong><span>2 músicos</span></button><button data-v="trio_soft" aria-pressed="false"><strong>Trío soft</strong><span>3 músicos + secuencias</span></button><button data-v="trio_power" aria-pressed="false"><strong>Power trío</strong><span>3 músicos + secuencias</span></button><button data-v="cuarteto" aria-pressed="false"><strong>Cuarteto</strong><span>4 músicos + secuencias</span></button><button data-v="banda" aria-pressed="true"><strong>Quinteto</strong><span>Formato completo · 5 músicos</span></button></div>
+    <div class="f"><span class="l">Tipo de evento</span><div class="seg cards c4" id="q-seg"><button data-v="bar" aria-pressed="false"><strong>Bar · Restaurante · Plaza</strong><span>Acuerdo por WhatsApp · pago al final</span></button><button data-v="evento" aria-pressed="true"><strong>Boda · Fiesta privada</strong><span>Tu celebración, tu música</span></button><button data-v="corp" aria-pressed="false"><strong>Empresa · Marca · Hotel</strong><span>Contrato y factura</span></button><button data-v="gob" aria-pressed="false"><strong>Institución pública · Municipio</strong><span>Compras públicas · proforma con RUC</span></button></div><div id="q-sub" class="qsub"></div></div>
+    <div class="f"><span class="l">Formato de banda</span><div class="seg cards c5" id="q-fmt"><button data-v="duo" aria-pressed="false"><strong>Dúo</strong><span>2 músicos</span></button><button data-v="trio_soft" aria-pressed="false"><strong>Trío soft</strong><span>3 músicos + secuencias</span></button><button data-v="trio_power" aria-pressed="false"><strong>Power trío</strong><span>3 músicos + secuencias</span></button><button data-v="cuarteto" aria-pressed="false"><strong>Cuarteto</strong><span>4 músicos + secuencias</span></button><button data-v="banda" aria-pressed="true"><strong>Quinteto</strong><span>Formato completo · 5 músicos</span></button><button data-v="orq" aria-pressed="false"><strong>Orquesta</strong><span>12 músicos · con vientos</span></button></div>
       <div class="vars" id="q-var" role="group" aria-label="Instrumentación"></div><small class="qh" id="q-fmt-d"></small></div>
     <div class="f"><span class="l">Tipo de show</span><div class="seg cards c4" id="q-show"><button data-v="rep" aria-pressed="true"><strong>Repertorio Hits</strong><span>La banda arma el set con los géneros que elijas · dura lo que dure tu show</span></button><button data-v="set" aria-pressed="false"><strong>Repertorio personalizado</strong><span>Tú eliges las canciones, por el tiempo que quieras</span></button><button data-v="vs" aria-pressed="false"><strong>Modo Versus</strong><span>Mitad del set un artista, mitad otro, que tengan relación</span></button><button data-v="trib" aria-pressed="false"><strong>Tributos y homenajes</strong><span>Un show dedicado a un artista</span></button></div>
       <div class="gens" id="q-gen" role="group" aria-label="Géneros del set sorpresa"></div>
@@ -1557,7 +1557,7 @@ body.pv .abar{transform:translate(-50%,140%)!important}
       </div><p class="pitch" id="pitch"></p></div>
   <div class="price-tabs" role="group" aria-label="Segmento">
     <button class="chip" id="p-bar" data-p="bar" aria-pressed="false">Bares, restaurantes y plazas</button>
-    <button class="chip" id="p-evento" data-p="evento" aria-pressed="true">Bodas y corporativos</button>
+    <button class="chip" id="p-evento" data-p="evento" aria-pressed="true">Bodas y eventos privados</button><button class="chip" id="p-corp" data-p="corp" aria-pressed="false">Empresas y comerciales</button>
     <button class="chip" id="p-gob" data-p="gob" aria-pressed="false">Instituciones públicas</button>
   </div>
   <div class="plans" id="plans"></div>
@@ -1581,8 +1581,8 @@ body.pv .abar{transform:translate(-50%,140%)!important}
         <span class="eyebrow">Fecha elegida</span><h3 id="pickedDate">Ninguna aún</h3><p class="note" id="pickedNote">Toca un día libre en el calendario.</p>
         <div class="two"><div class="f"><label for="q-date">Fecha</label><input id="q-date" type="date"></div><div class="f"><label for="q-time">Hora de inicio</label><input id="q-time" type="time" value="20:00" step="900"></div></div>
         <div class="two"><div class="f"><label for="q-h">Duración</label><select id="q-h"><option value="1.5">1 h 30 (show base)</option><option value="2">2 h</option><option value="2.5">2 h 30</option><option value="3">3 h</option><option value="3.5">3 h 30</option><option value="4">4 h</option><option value="4.5">4 h 30</option><option value="5">5 h</option><option value="6">6 h</option></select></div>
-        <div class="f"><label for="q-city">Ciudad</label><select id="q-city"><option value="uio">Quito y valles</option><option value="out">Fuera de Quito</option></select></div></div>
-        <div class="f"><label for="q-place">Lugar del evento</label><input id="q-place" placeholder="Local, salón o dirección"></div><div class="f"><span class="l">Sonido</span><div class="seg" id="q-snd"><button data-v="no" aria-pressed="true">Lo pone el lugar</button><button data-v="s">Lugar pequeño</button><button data-v="m">Mediano</button><button data-v="l">Grande</button></div></div><div class="upc"><h4>Próximos shows</h4><ul id="upcoming"></ul></div>
+        <div class="f"><label for="q-city">Ciudad</label><select id="q-city"><option value="uio">Quito y valles (traslado incluido)</option><option value="out">Otra ciudad por carretera</option><option value="air">Galápagos u otra ciudad en avión</option></select></div></div>
+        <div class="f"><label for="q-place">Lugar del evento</label><input id="q-place" placeholder="Local, salón o dirección"></div><div class="f"><span class="l">Sonido para el público</span><div class="seg" id="q-snd"><button data-v="no" aria-pressed="true">Lo pone el lugar</button><button data-v="s">Lugar pequeño</button><button data-v="m">Mediano</button><button data-v="l">Grande</button></div></div><small class="qh">La banda lleva instrumentos, consola, micrófonos y monitor. Si el lugar no tiene sonido para el público, elige su tamaño y lo sumamos.</small><div class="upc"><h4>Próximos shows</h4><ul id="upcoming"></ul></div>
       </div>
     </div>
   <div class="anext"><a class="btn ghost" href="#/arma/evento">← Atrás</a><a class="btn solid" href="#/arma/repertorio">Siguiente: tu setlist →</a></div></section>
@@ -1638,7 +1638,7 @@ body.pv .abar{transform:translate(-50%,140%)!important}
       <p class="note" id="q-note">Precio referencial con instrumentos propios. La propuesta final se confirma según lugar, horario y requerimientos técnicos. La fecha se separa con el anticipo.</p>
       <button class="btn solid" id="q-send">Reservar por WhatsApp</button>
       <p class="note privn">Usamos tus datos (nombre, fecha y lugar) solo para responder esta cotización y organizar tu show. No los compartimos con terceros. Puedes pedir que los borremos cuando quieras por WhatsApp o correo.</p>
-      <button class="btn ghost" id="q-pay" type="button">💳 Pagar anticipo</button><button class="btn ghost" id="q-pdf" type="button">⬇ Descargar resumen en PDF</button><a class="faqlk" href="#/faq">Preguntas frecuentes</a>
+      <button class="btn ghost" id="q-pay" type="button">💳 Pagar anticipo</button><button class="btn ghost" id="q-pdf" type="button">⬇ Descargar resumen en PDF</button><a class="btn ghost" id="q-dossier" href="dossier/The-Hits-Dossier.pdf" download>⬇ Dossier con rider técnico (PDF)</a><a class="faqlk" href="#/faq">Preguntas frecuentes</a>
     </aside>
     </div>
   <div class="anext"><a class="btn ghost" href="#/arma/repertorio">← Atrás</a></div></section>
@@ -1693,22 +1693,24 @@ body.pv .abar{transform:translate(-50%,140%)!important}
 </div></section></div>
 
 <div class="screen" data-screen="faq"><div class="sbar wrap"><span class="navb"><button class="back" type="button" onclick="goBack()">← Atrás</button><a class="homel" href="#/">Inicio</a></span></div><section id="faq"><div class="wrap">
-  <div class="head"><span class="eyebrow">Ayuda</span><h2>Preguntas frecuentes</h2><p class="lede">Lo que más nos preguntan antes de contratar. ¿No está tu duda? Escríbenos por WhatsApp.</p></div>
-  <div class="faqg"><h3>Para todos</h3><details class="faq"><summary>¿Qué incluye el precio?</summary><p>Los músicos del formato que elijas, con sus instrumentos, durante el tiempo que elijas. Si el lugar no tiene sonido, lo agregas en el paso 2. Fuera de Quito se suma la movilización. Todo aparece desglosado en el paso 4 antes de enviar.</p></details><details class="faq"><summary>¿Cómo se calcula un show de más de 1 h 30?</summary><p>El precio base es por 1 h 30 de show. La primera hora extra suma el 35 % del precio base y cada hora siguiente el 25 %. Los shows largos se tocan en bloques con pausas cortas; el plan exacto lo acordamos contigo.</p></details><details class="faq"><summary>¿El precio incluye IVA?</summary><p>El valor de la web es referencial. El IVA y el total final se detallan en la proforma o en la factura.</p></details><details class="faq"><summary>¿Emiten factura?</summary><p>Sí, factura electrónica con RUC.</p></details><details class="faq"><summary>¿Cómo separo mi fecha?</summary><p>Con un anticipo del 50 %; el saldo se paga el día del show. Para instituciones públicas el pago se coordina según su proceso de contratación.</p></details><details class="faq"><summary>¿Qué pasa si un músico no puede ese día?</summary><p>The Hits trabaja con músicos de reemplazo para cada instrumento, que conocen el mismo repertorio y arreglos. La fecha no se cae.</p></details><details class="faq"><summary>¿Tocan canciones que no están en su repertorio?</summary><p>Sí. En el paso 3 verás qué canciones ya tocamos (En repertorio) y cuáles preparamos especialmente para tu fecha (Bajo pedido).</p></details><details class="faq"><summary>¿Cuándo llegan a montar?</summary><p>Llegamos con tiempo para montar y probar sonido antes de que empiece el show. La hora exacta la coordinamos según el lugar.</p></details></div>
-  <div class="faqg"><h3>Bodas y eventos privados</h3><details class="faq"><summary>¿Pueden tocar en la ceremonia, el cóctel, el primer baile y la fiesta?</summary><p>Sí. En el paso 1 marca los momentos de tu boda y te proponemos cómo repartir el tiempo. El precio depende de las horas totales de música.</p></details><details class="faq"><summary>¿Tocan la canción de nuestro primer baile?</summary><p>Sí, aunque no esté en nuestra lista: la preparamos para tu fecha. Escríbela en Detalles, en el paso 4.</p></details><details class="faq"><summary>¿Cómo se visten?</summary><p>Nos adaptamos al código de vestimenta de tu evento. Indícalo en Detalles.</p></details><details class="faq"><summary>Soy wedding planner u organizador, ¿trabajan conmigo?</summary><p>Sí. Marca la casilla «Soy wedding planner u organizador» en el paso 1 y te contamos las condiciones para trabajar juntos en varios eventos.</p></details></div>
-  <div class="faqg"><h3>Bares y restaurantes</h3><details class="faq"><summary>¿Tienen paquetes para varias fechas?</summary><p>Sí. En el paso 1 elige Paquete mensual o Temporada y te enviamos una propuesta para varias fechas.</p></details><details class="faq"><summary>¿Cuál es el formato más económico?</summary><p>El Dúo (voz y guitarra, o voz y teclado). Es el que mejor funciona en locales pequeños.</p></details><details class="faq"><summary>Mi local no tiene sonido, ¿lo traen?</summary><p>Sí. En el paso 2 elige Lugar pequeño y lo sumamos a la cotización.</p></details></div>
-  <div class="faqg"><h3>Instituciones públicas</h3><details class="faq"><summary>¿Entregan proforma formal?</summary><p>Sí. Te enviamos una proforma con RUC, detalle del IVA, rider técnico y plazo de validez de la oferta. En el paso 4 también puedes descargar un resumen en PDF para tu trámite interno.</p></details><details class="faq"><summary>¿Cómo es el pago?</summary><p>Nos adaptamos al proceso de tu institución (orden de compra, contrato o factura). Escríbenos y lo coordinamos.</p></details><details class="faq"><summary>¿Tienen experiencia con entidades públicas?</summary><p>Sí. Nuestro trabajo en Galápagos fue reconocido por el Municipio de San Cristóbal y por el Consejo de Gobierno del Régimen Especial de Galápagos. Podemos enviarte referencias junto con la proforma.</p></details></div>
-  <div class="ct-cta"><a class="btn solid" href="#/arma">Cotizar mi evento</a><a class="btn ghost" href="#/contacto">Contacto</a></div>
+  <div class="head"><span class="eyebrow">Ayuda</span><h2>Preguntas frecuentes</h2><p class="lede">Lo que más nos preguntan antes de contratar. ¿No está tu duda? Escríbenos por WhatsApp. Todo esto también está en nuestro dossier.</p></div>
+  <div class="faqg"><h3>Para todos</h3><details class="faq"><summary>¿Qué incluye el precio?</summary><p>El show de 1 h 30 con los músicos del formato que elijas y el equipo de escenario de la banda: instrumentos, consola propia para la mezcla y las secuencias, micrófonos, pedestales, monitor y cables. Dentro de Quito y los valles el traslado está incluido. Se emite factura.</p></details><details class="faq"><summary>¿Qué se cotiza aparte?</summary><p>Más tiempo de show, fechas especiales y feriados, sonido o luces para el público y, fuera de Quito, traslados y viáticos. Todo aparece desglosado en el paso 4 antes de enviar.</p></details><details class="faq"><summary>¿Cómo se calcula un show de más de 1 h 30?</summary><p>El precio base es por 1 h 30. La primera hora extra suma el 35 % del precio base y cada hora siguiente el 25 %. Por lo general tocamos en bloques con pausas cortas; si prefieres que toquemos seguido, también se puede.</p></details><details class="faq"><summary>¿Emiten factura? ¿Lleva IVA?</summary><p>Sí, emitimos factura en cada contratación. The Hits factura bajo el régimen RIMPE, por lo que la factura no lleva IVA. Si tu empresa o institución es agente de retención, aplica las retenciones de ley.</p></details><details class="faq"><summary>¿Qué necesita el lugar?</summary><p>Sistema de sonido hacia el público acorde al lugar, cableado de escenario y conexión a ese sistema, un área de 4 × 3 m para la banda completa (2 × 2 m para dúo o trío) y dos tomas de 110 V con conexión a tierra. Si el lugar no tiene sonido, lo sumamos en el paso 2.</p></details><details class="faq"><summary>¿A qué hora llegan?</summary><p>Llegamos 90 minutos antes del show para montar y probar sonido.</p></details><details class="faq"><summary>¿Qué pasa si un músico no puede ese día?</summary><p>The Hits trabaja con 19 músicos académicos: 5 en la alineación principal y 14 de respaldo que conocen el repertorio y el show. Si alguien no puede, otro ocupa su lugar y tu evento tiene la banda completa.</p></details><details class="faq"><summary>¿Tocan canciones que no están en su repertorio?</summary><p>Sí. En el paso 3 verás qué canciones ya tocamos (En repertorio) y cuáles preparamos especialmente para tu fecha (Bajo pedido).</p></details><details class="faq"><summary>¿Quién paga los derechos de autor (SAYCE)?</summary><p>Los gestiona el local o el organizador del evento, como responsable de la comunicación pública de la música.</p></details><details class="faq"><summary>Tengo un código de descuento, ¿dónde lo uso?</summary><p>En el paso 4, en «¿Tienes un código de descuento?». Los códigos son personales y se aplican sobre el valor del show.</p></details></div>
+  <div class="faqg"><h3>Bodas y eventos privados</h3><details class="faq"><summary>¿Pueden tocar en la ceremonia, el cóctel, el primer baile y la fiesta?</summary><p>Sí. En el paso 1 marca los momentos de tu boda y te proponemos cómo repartir el tiempo. El precio depende de las horas totales de música.</p></details><details class="faq"><summary>¿Tocan la canción de nuestro primer baile?</summary><p>Sí, aunque no esté en nuestra lista: la preparamos para tu fecha. Escríbela en Detalles, en el paso 4.</p></details><details class="faq"><summary>¿Cómo se visten?</summary><p>Nos adaptamos al código de vestimenta de tu evento. Indícalo en Detalles.</p></details><details class="faq"><summary>¿Cómo se reserva?</summary><p>Con un contrato escrito de prestación de servicios artísticos: 50 % de anticipo a la firma para separar la fecha y 50 % hasta 48 horas antes del evento. Con más de 30 días de aviso puedes reprogramar una vez sin costo.</p></details><details class="faq"><summary>Soy wedding planner u organizador, ¿trabajan conmigo?</summary><p>Sí, con condiciones especiales para planners. Marca la casilla «Soy wedding planner u organizador» en el paso 1 y te las contamos.</p></details></div>
+  <div class="faqg"><h3>Empresas, marcas y hoteles</h3><details class="faq"><summary>¿Cómo se contrata?</summary><p>Con contrato escrito (firma física o electrónica) y factura. La propuesta económica y el rider técnico van como anexos. 50 % de anticipo a la firma y 50 % hasta 48 horas antes.</p></details><details class="faq"><summary>¿Qué pasa si cancelamos?</summary><p>Con más de 30 días de aviso puedes reprogramar una vez sin costo. Si se cancela con menos de 15 días, el anticipo no es reembolsable. En casos de fuerza mayor, la fecha se reprograma de común acuerdo.</p></details></div>
+  <div class="faqg"><h3>Bares, restaurantes y plazas</h3><details class="faq"><summary>¿Cómo se cierra el acuerdo?</summary><p>Por WhatsApp o correo: el mensaje de confirmación con fecha, hora, lugar, formato, duración y valor tiene el mismo valor que un documento escrito.</p></details><details class="faq"><summary>¿Cuándo se paga?</summary><p>Al finalizar el show, en efectivo o por transferencia. Emitimos la factura. Si el local cancela con menos de 48 horas, reconoce el 50 % del valor acordado.</p></details><details class="faq"><summary>¿Tienen paquetes para varias fechas?</summary><p>Sí. En el paso 1 elige Paquete mensual o Temporada. El precio es por fecha; para varias fechas podemos hacer un pequeño ajuste.</p></details><details class="faq"><summary>¿Cuál es el formato más económico?</summary><p>El Dúo (voz y guitarra, o voz y teclado). Es el que mejor funciona en locales pequeños.</p></details></div>
+  <div class="faqg"><h3>Instituciones públicas</h3><details class="faq"><summary>¿Cómo nos contratan?</summary><p>Por el Sistema Nacional de Contratación Pública, normalmente con el régimen especial para actividad artística, a través del portal de Compras Públicas. The Hits participa como proveedor habilitado en el Registro Único de Proveedores (RUP).</p></details><details class="faq"><summary>¿Entregan proforma?</summary><p>Sí. Te enviamos una proforma formal con RUC, rider técnico y una validez de 30 días. En el paso 4 también puedes descargar un resumen en PDF para tu trámite interno.</p></details><details class="faq"><summary>¿Cómo es el pago?</summary><p>Contra factura y acta de entrega-recepción o informe de conformidad, con las retenciones de ley. Si el pliego prevé anticipo, se aplica.</p></details><details class="faq"><summary>¿Quién pone tarima, sonido y permisos?</summary><p>La tarima, el sonido para público masivo, la seguridad, los permisos y los derechos de autor corren por cuenta de la entidad, salvo que el pliego diga otra cosa. Traslados, alimentación y hospedaje fuera de Quito se incluyen en nuestra oferta económica.</p></details><details class="faq"><summary>¿Tienen referencias?</summary><p>Sí. Nuestro trabajo en Galápagos fue reconocido por el Municipio de San Cristóbal y por el Consejo de Gobierno del Régimen Especial de Galápagos. Podemos enviarte referencias junto con la proforma.</p></details></div>
+  <div class="ct-cta"><a class="btn solid" href="#/arma">Cotizar mi evento</a><a class="btn ghost" href="dossier/The-Hits-Dossier.pdf" download>⬇ Descargar dossier (PDF)</a><a class="btn ghost" href="#/contacto">Contacto</a></div>
 </div></section></div>
 <div class="screen" data-screen="contacto"><div class="sbar wrap"><span class="navb"><button class="back" type="button" onclick="goBack()">← Atrás</button><a class="homel" href="#/">Inicio</a></span></div><section id="contacto"><div class="wrap">
   <div class="head"><span class="eyebrow">Contacto</span><h2>Hablemos</h2></div>
   <div class="contact">
     <div class="c"><span class="eyebrow">WhatsApp</span><span class="v"><span id="c-wa">+593 99 531 3790</span><button class="copy" data-copy="c-wa">Copiar</button></span></div>
-    <div class="c"><span class="eyebrow">Correo</span><span class="v"><span id="c-mail">rphon1@gmail.com</span><button class="copy" data-copy="c-mail">Copiar</button></span></div>
+    <div class="c"><span class="eyebrow">Correo</span><span class="v"><span id="c-mail">thehitsband.oficial@gmail.com</span><button class="copy" data-copy="c-mail">Copiar</button></span></div>
     
-    <div class="c"><span class="eyebrow">Base</span><span class="v">Quito, Ecuador</span></div>
+    <div class="c"><span class="eyebrow">Redes</span><span class="v"><a href="https://www.instagram.com/thehits.oficial/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@thehits.oficial" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@TheHitsBand.Oficial" target="_blank" rel="noopener">YouTube</a></span></div>
+    <div class="c"><span class="eyebrow">Base</span><span class="v">Quito, Ecuador · todo el país</span></div>
   </div>
-  <div class="ct-cta"><a class="btn solid" id="ct-wa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><a class="btn ghost" href="#/arma">Cotizar mi evento</a><a class="btn ghost" href="#/faq">Preguntas frecuentes</a></div>
+  <div class="ct-cta"><a class="btn solid" id="ct-wa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><a class="btn ghost" href="#/arma">Cotizar mi evento</a><a class="btn ghost" href="dossier/The-Hits-Dossier.pdf" download>⬇ Descargar dossier (PDF)</a><a class="btn ghost" href="#/faq">Preguntas frecuentes</a></div>
 </div></section></div>
 </main>
 <button class="fab" id="fab" aria-controls="drw"><b>Cotiza en 30 s</b><span>Precio al instante</span></button>
@@ -1728,16 +1730,24 @@ body.pv .abar{transform:translate(-50%,140%)!important}
   </div>
   <ul class="dr-proof"><li><b>2013</b>en escenarios</li><li><b>137</b>canciones</li><li><b>RUC</b>factura</li><li><b>100%</b>en vivo</li></ul>
 </aside>
-<footer><div class="wrap"><span>© The Hits · Desde 2013 · <a href="#/faq" style="color:inherit">Preguntas frecuentes</a></span><span>Dirección general: Rafael Pacheco · <button class="mgr-lk" id="mgr-lk" type="button">🔒 Acceso manager</button></span></div></footer>
+<footer><div class="wrap"><span>© The Hits · Desde 2013 · <a href="#/faq" style="color:inherit">Preguntas frecuentes</a> · <a href="dossier/The-Hits-Dossier.pdf" download style="color:inherit">Dossier PDF</a></span><span>Dirección general: Rafael Pacheco · <button class="mgr-lk" id="mgr-lk" type="button">🔒 Acceso manager</button></span></div></footer>
 
 <script>
 /* ======== CONFIGURACIÓN (editar aquí) ======== */
 const WHATSAPP="593995313790";
 // Precios de lista por formato (show base 1 h 30, instrumentos propios). Los descuentos solo se aplican con código.
 const PRICES={
-  bar:   {duo:160,trio_power:180,trio_soft:180,cuarteto:320,banda:350,orq:null},
-  evento:{duo:350,trio_power:800,trio_soft:800,cuarteto:1500,banda:2000,orq:null},
-  gob:   {duo:420,trio_power:950,trio_soft:950,cuarteto:1800,banda:2400,orq:null}
+  bar:   {duo:175,trio_power:200,trio_soft:200,cuarteto:250,banda:300,orq:7500},   // bares, restaurantes y plazas pequeñas
+  evento:{duo:350,trio_power:800,trio_soft:800,cuarteto:1500,banda:2000,orq:7500},  // bodas y eventos privados
+  corp:  {duo:600,trio_power:700,trio_soft:700,cuarteto:850,banda:1000,orq:7500},   // empresariales y comerciales
+  gob:   {duo:1750,trio_power:2000,trio_soft:2000,cuarteto:2500,banda:3000,orq:7500} // gobierno y eventos grandes
+};
+// Piso de negociación por formato (show 1 h 30): ningún código baja de aquí
+const FLOOR={
+  bar:{duo:150,trio_power:170,trio_soft:170,cuarteto:210,banda:250,orq:6000},
+  evento:{duo:250,trio_power:500,trio_soft:500,cuarteto:1000,banda:1200,orq:6000},
+  corp:{duo:450,trio_power:520,trio_soft:520,cuarteto:640,banda:750,orq:6000},
+  gob:{duo:1300,trio_power:1500,trio_soft:1500,cuarteto:1900,banda:2250,orq:6000}
 };
 const SOUND={no:0,s:180,m:400,l:850};            // sonido según tamaño del lugar (referencial)
 const EXTRA={first:0.35,next:0.25};              // tiempo extra: 1.ª hora adicional +35 % del show base; cada hora siguiente +25 %
@@ -1753,7 +1763,7 @@ const DATES={};EVENTS.forEach(e=>DATES[e.d]="part");
 const TRIBUTES=["The Beatles","Fito y Fitipaldis","Maroon 5","Red Hot Chili Peppers","Enanitos Verdes","Hombres G","Los Prisioneros","Maná","Andrés Calamaro","Los Rodríguez","Soda Stereo","Arctic Monkeys","The Strokes","The Rolling Stones","Oasis","The Doors","Pink Floyd","Shakira","Avril Lavigne","Pop rock ecuatoriano","The White Stripes","America","Nirvana","Juanes","Amy Winehouse","Jarabe de Palo","Queen","La Oreja de Van Gogh","Ricardo Arjona","Sin Bandera","Camila","Blur","Coldplay","Luis Miguel"].sort((x,y)=>x.localeCompare(y,"es")).map(a=>[a,1]);
 const VERSUS=[["The Beatles","The Rolling Stones"],["Soda Stereo","Los Prisioneros"],["Maná","Enanitos Verdes"],["Oasis","Blur"],["The Strokes","Arctic Monkeys"],["Fito y Fitipaldis","Andrés Calamaro"],["Shakira","Juanes"],["Luis Miguel","Ricardo Arjona"],["Nirvana","The White Stripes"],["Coldplay","Maroon 5"]];
 // Códigos de descuento (guardados como huella SHA-256; el % depende del segmento y formato)
-const CODES={"cfceabe1982daa3a78223a30fd3358f151c4fca04aade7a885da749c2ffc17e0": {"evento": 10, "bar": 5, "gob": 5}, "a0e4a9a37de48dcb88f01c8505e8cede44c13f6e72fc47c8914fce6e7395a832": {"evento": 15}, "54127828022360b25816058a1ad800c31f4acad66c8d3cb7a1d24efc084acd08": {"evento": 20, "bar": 10}, "4be320cc3edfeda08fbf1467d98579f48677a83e3649fa05e0bc23c063e03175": {"bar": 10}, "e9b9eda90b77b7d12c15e697f2b0c7b126595127089fa8f6ba9d9f3d61025707": {"evento": 25}, "9be5bcb76721179c4e6d82643ef6a9318e2dfeef936b0563daeeffdff96db94e": {"evento": 40, "bar": {"duo": 10, "trio_power": 16, "trio_soft": 16, "cuarteto": 20, "banda": 25}}, "fd1c6b880811d68f25300f44fd863fde9b732c2abcfbf9d805687fbb001caed1": {"evento": {"duo": 43, "trio_power": 50, "trio_soft": 50, "cuarteto": 50, "banda": 55}, "bar": {"duo": 12, "trio_power": 16, "trio_soft": 16, "cuarteto": 21, "banda": 28}}};
+const CODES={"dfc328548f6094d041022b45b45c9479dd72ad4223b228c49ee0d269bf2c1e81": {"n": "TreeHouse", "p": {"bar": 16.67}}, "1dca33c0dfaeb17cdbcb0c8e0faf07994fff02bea2a3c40a095570cdb84ea8af": {"n": "Abysmo", "p": {"bar": 16.67}}, "be398731391e00e5d3a1e9ac13de80dc1cf7f4b7413943b25a025dfa51f6b02c": {"n": "Esther", "p": {"bar": 16.67}}, "687756a307803df55f55107d56fbd7fbbb362f6de6b61b9113433bc6e7706ea9": {"n": "Camino del Sol", "p": {"bar": 16.67}}, "4b0fa0d114a75eb0bd3e7b17b99f624c466a34a43ff96585849116aec38aa4e1": {"n": "VIP", "p": {"all": 10}, "cap": 300}, "f7c2c5b9af5e39dfc0d7d6c3b52e1faaae2e1c3f7a5e84c34ecf705260a083c9": {"n": "Master", "p": {"all": 20}, "cap": 600}, "5030918755fc2692b5c569d6822d3fdc186b719433c9174231313f89d2ef605f": {"n": "Presidencial", "p": {"all": 25}, "cap": 1000}};
 
 const MUSICIANS=[
  {id:"samuel",n:"Samuel Mena",r:["voz"],role:"Voz principal · Guitarra",tag:"La voz que pone a cantar a todo el salón",edu:"Universidad de Las Américas (UDLA), 2021",
@@ -1899,10 +1909,10 @@ const SPECIAL_DAYS=(()=>{
 })();
 
 /* Pricing */
-const NYE={bar:{duo:600,trio_power:750,trio_soft:750,cuarteto:1000,banda:1200},evento:{duo:1000,trio_power:1400,trio_soft:1400,cuarteto:2000,banda:2500},gob:{duo:1200,trio_power:1700,trio_soft:1700,cuarteto:2400,banda:3000}};  // 31 dic, show base 1 h 30
+const NYE={bar:{duo:600,trio_power:750,trio_soft:750,cuarteto:1000,banda:1200,orq:9000},evento:{duo:1000,trio_power:1400,trio_soft:1400,cuarteto:2000,banda:2500,orq:9000},corp:{duo:1000,trio_power:1400,trio_soft:1400,cuarteto:2000,banda:2500,orq:9000},gob:{duo:2200,trio_power:2500,trio_soft:2500,cuarteto:3100,banda:3750,orq:9000}};  // 31 dic, show base 1 h 30
 
 const pTabs=$$(".price-tabs .chip");
-const FMT={duo:["Dúo","2 músicos"],trio_soft:["Trío soft","3 músicos + secuencias"],trio_power:["Power trío","Guitarra, bajo & voz, batería + secuencias"],cuarteto:["Cuarteto","4 músicos + secuencias"],banda:["Quinteto · formato completo","5 músicos + secuencias"]};
+const FMT={duo:["Dúo","2 músicos"],trio_soft:["Trío soft","3 músicos + secuencias"],trio_power:["Power trío","Guitarra, bajo & voz, batería + secuencias"],cuarteto:["Cuarteto","4 músicos + secuencias"],banda:["Quinteto · formato completo","5 músicos + secuencias"],orq:["Orquesta","12 músicos · banda completa + vientos"]};
 function setPriceTab(seg){const b=pTabs.find(x=>x.dataset.p===seg);press(pTabs,b);
   const gob=seg==="gob";$("#inst").hidden=!gob;
   $("#plans").innerHTML=Object.keys(FMT).map(k=>{const v=PRICES[seg][k];return `<div class="plan ${k==="banda"?"feat":""}"><span class="from">${v?"Desde":"Precio"}</span><span class="amt">${v?money(v):"A medida"}</span><h3>${FMT[k][0]}</h3><p>${FMT[k][1]} · 1 h 30</p>${NYE[seg]&&NYE[seg][k]?`<p class="nyep">★ 31 de diciembre: ${money(NYE[seg][k])}</p>`:""}</div>`}).join("")}
@@ -1911,10 +1921,10 @@ pTabs.forEach(b=>b.addEventListener("click",()=>setPriceTab(b.dataset.p)));
 function setSeg(sel,v){$$(sel+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v?"true":"false"))}
 const getSeg=sel=>{const b=$(sel+" button[aria-pressed=true]");return b?b.dataset.v:""};
 const FMT_D={duo:"Voz y guitarra, o voz y teclado.",trio_power:"Guitarra, bajo y batería con voz: rock con todo el peso en formato compacto.",trio_soft:"Voz, guitarra y teclado (o voz, guitarra y bajo): elegante y acústico.",cuarteto:"Voz, guitarra, bajo y batería.",banda:"Cinco músicos: batería, bajo, guitarra, teclado y voces.",orq:"Formato ampliado con vientos y coros, a medida."};
-const SHOW_D={rep:"Elige uno o varios géneros y la banda arma el set del largo de tu show.",set:"Elige tus canciones en el paso 2 (Repertorio). El contador te dice cuánto dura tu show.",trib:"Elige el artista. Estos son los que ya tenemos montados.",vs:"Elige los dos artistas: mitad del set cada uno."};
+const SHOW_D={rep:"Elige uno o varios géneros y la banda arma el set del largo de tu show.",set:"Elige tus canciones en el paso 3 (Setlist). El contador te dice cuánto dura tu show.",trib:"Elige el artista. Estos son los que ya tenemos montados.",vs:"Elige los dos artistas: mitad del set cada uno."};
 const tribSel=$("#q-trib"),vs2=$("#q-vs2");
 const ARTS34=["The Beatles","Fito y Fitipaldis","Maroon 5","Red Hot Chili Peppers","Enanitos Verdes","Hombres G","Los Prisioneros","Maná","Andrés Calamaro","Los Rodríguez","Soda Stereo","Arctic Monkeys","The Strokes","The Rolling Stones","Oasis","The Doors","Pink Floyd","Shakira","Avril Lavigne","Pop rock ecuatoriano","The White Stripes","America","Nirvana","Juanes","Amy Winehouse","Jarabe de Palo","Queen","La Oreja de Van Gogh","Ricardo Arjona","Sin Bandera","Camila","Blur","Coldplay","Luis Miguel"].sort((a,b)=>a.localeCompare(b,"es"));
-const FVAR={duo:["Guitarra & voz + guitarra","Teclado & voz + guitarra"],trio_soft:["Teclado & voz + guitarra + bajo & voz + secuencias","Guitarra & voz + guitarra + guitarra & bajo + secuencias","Bajo/teclado & voz + guitarra + cajón peruano + secuencias"],trio_power:["Guitarra + bajo & voz + batería + secuencias"],cuarteto:["Guitarra & voz + guitarra + bajo + batería + secuencias","Teclado & voz + guitarra + bajo + batería + secuencias"],banda:["Guitarra & voz + guitarra + bajo + teclado + batería + secuencias"]};
+const FVAR={duo:["Guitarra & voz + guitarra","Teclado & voz + guitarra"],trio_soft:["Teclado & voz + guitarra + bajo & voz + secuencias","Guitarra & voz + guitarra + guitarra & bajo + secuencias","Bajo/teclado & voz + guitarra + cajón peruano + secuencias"],trio_power:["Guitarra + bajo & voz + batería + secuencias"],cuarteto:["Guitarra & voz + guitarra + bajo + batería + secuencias","Teclado & voz + guitarra + bajo + batería + secuencias"],banda:["Guitarra & voz + guitarra + bajo + teclado + batería + secuencias"],orq:["Banda completa + sección de vientos y músicos adicionales (12 músicos)"]};
 let varFmt="",varIdx=0;
 function renderVars(f){if(f===varFmt)return;varFmt=f;varIdx=0;const V=FVAR[f]||[];
   $("#q-var").innerHTML=V.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${V.length>1?`<em>Opción ${i+1}</em>`:""}${v}</button>`).join("");
@@ -1933,7 +1943,7 @@ function fillShowX(){const s=getSeg("#q-show");$("#q-show-x").hidden=!(s==="trib
 fillShowX();
 let codeOK=null,codeTxt="";
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function applyCode(){const raw=$("#q-code").value.trim().toUpperCase().replace(/\s+/g,"");const msg=$("#q-code-msg");
+async function applyCode(){const raw=$("#q-code").value.trim().toUpperCase().replace(/[\s\-_.]+/g,"");const msg=$("#q-code-msg");
   if(!raw){codeOK=null;codeTxt="";msg.textContent="";calc();return}
   let h="";try{h=await sha(raw)}catch(e){}
   const c=CODES[h];if(!c){codeOK=null;codeTxt="";msg.textContent="Ese código no es válido.";msg.className="qh bad";calc();return}
@@ -1961,12 +1971,14 @@ function calc(){
   const sp=nye?null:SPECIAL_DAYS($("#q-date").value);
   if(sp){const v=Math.round(show_*sp.pct/100/5)*5;show_+=v;L.push([`Fecha especial · ${sp.name} (+${sp.pct} %)`,money(v)])}
   let disc=0;
-  if(codeOK){const c=codeOK[seg];const pct=c==null?0:(typeof c==="object"?(c[fmt]||0):c);
-    if(pct){disc=Math.round(show_*pct/100/5)*5;L.push([`Código ${codeTxt} (−${pct} %)`,"−"+money(disc)]);msg.textContent=`Código aplicado: −${pct} % en el show.`;msg.className="qh ok"}
-    else{msg.textContent="Este código no aplica para este tipo de evento.";msg.className="qh bad"}}
+  if(codeOK){const pct=codeOK.p[seg]!=null?codeOK.p[seg]:codeOK.p.all;
+    if(pct){const fl=((FLOOR[seg]||{})[fmt]||0)*(show_/base);let dd=show_*pct/100;if(codeOK.cap)dd=Math.min(dd,codeOK.cap);dd=Math.max(0,Math.min(dd,show_-fl));disc=Math.round(dd/5)*5;
+      if(disc>0){L.push([`Código ${codeOK.n}`,"−"+money(disc)]);msg.textContent=`Código ${codeOK.n} aplicado: −${money(disc)} en el show.`;msg.className="qh ok"}
+      else{msg.textContent=`El código ${codeOK.n} no tiene más descuento para este formato.`;msg.className="qh bad"}}
+    else{msg.textContent=`El código ${codeOK.n} es solo para shows en bares y restaurantes.`;msg.className="qh bad"}}
   let t=show_-disc;
   if(SOUND[snd]){t+=SOUND[snd];L.push(["Sonido "+{s:"lugar pequeño",m:"lugar mediano",l:"lugar grande"}[snd],money(SOUND[snd])])}else L.push(["Sonido","Lo pone el lugar"]);
-  if(out){const v=t*OUT_OF_CITY;t+=v;L.push(["Movilización fuera de Quito",money(v)])}
+  if(out){const v=t*OUT_OF_CITY;t+=v;L.push(["Traslados y viáticos fuera de Quito (estimado)",money(v)])}
   t=Math.round(t/5)*5;
   {const el=$("#q-total"),nv=money(t);if(el.textContent!==nv){el.textContent=nv;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}if(disc)$("#q-was").textContent="Precio de lista "+money(t+disc);
   if(seg==="gob")L.push(["Documentos","Proforma formal con RUC"]);
@@ -1976,7 +1988,7 @@ function calc(){
   if(window.afterCalc)afterCalc(L);
 }
 $("#q-send").addEventListener("click",()=>{
-  const segName={bar:"Bar / Restaurante",evento:"Corporativo · Bodas · Fiestas privadas",gob:"Institucional · Municipal · Gubernamental"}[last.seg];
+  const segName={bar:"Bar / Restaurante / Plaza",evento:"Boda / Evento privado",corp:"Empresa / Marca / Hotel",gob:"Institución pública / Municipio"}[last.seg];
   const st=$("#q-time").value,end=hhmm(toMin(st)+last.h*60);
   const lines=[(window.waIntro?waIntro(last.seg):"Hola The Hits, quiero reservar un show."),...($("#q-showname")&&$("#q-showname").value.trim()?["Nombre del show: «"+$("#q-showname").value.trim()+"»"]:[]),"Evento: "+segName,"Show: "+last.showName,"Formato: "+FMT[last.fmt][0]+(curVar()?" ("+curVar()+")":""),
     "Fecha: "+(window.fmtDateLong?fmtDateLong($("#q-date").value):($("#q-date").value||"por definir"))+(last.sp?" ("+last.sp.name+")":""),"Hora: "+st+" a "+end+" ("+durTxt(last.h)+")",
@@ -2694,8 +2706,8 @@ details.faq p{margin:0 0 16px;color:#3c3c3a;font:400 .98rem/1.55 "Inter",sans-se
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const ST={kind:"",mom:new Set(),planner:false,freq:"una",org:""};
-const KINDS={boda:"Boda",corp:"Corporativo",priv:"Fiesta privada"};
+const ST={kind:"",mom:new Set(),planner:false,freq:"una",org:"",company:""};
+const KINDS={boda:"Boda",priv:"Fiesta privada",aniv:"Aniversario o cumpleaños"};
 const MOMS=["Ceremonia","Cóctel","Primer baile","Fiesta"];
 const FREQ={una:"Una fecha",mes:"Paquete mensual (4 fechas)",temp:"Temporada (varios meses)"};
 let curSeg=null;
@@ -2707,17 +2719,19 @@ function renderSub(){
     h=`<div class="qbox"><b>¿Qué evento es?</b>${chips("qs-kind",KINDS,ST.kind)}
       <div id="qs-mom" ${ST.kind==="boda"?"":"hidden"}><b style="display:block;font:700 .78rem 'IBM Plex Mono',monospace;text-transform:uppercase;color:#6b6b68;margin:4px 0 8px">Momentos con música</b><div class="chips">${MOMS.map(m=>`<button type="button" data-m="${m}" aria-pressed="${ST.mom.has(m)}">${m}</button>`).join("")}</div><small style="display:block;margin-top:8px">El precio depende de las horas totales de música. Los momentos nos sirven para planificar contigo.</small></div>
       <label class="ck"><input type="checkbox" id="qs-plan" ${ST.planner?"checked":""}>Soy wedding planner u organizador de eventos</label></div>`;
+  }else if(seg==="corp"){
+    h=`<div class="qbox"><b>Para empresas</b><small>Se formaliza con <strong>contrato escrito y factura</strong>. 50 % de anticipo a la firma y 50 % hasta 48 horas antes del evento.</small><input type="text" id="qs-co" placeholder="Empresa o marca (opcional)" value="${ST.company.replace(/"/g,"&quot;")}"><label class="ck"><input type="checkbox" id="qs-plan" ${ST.planner?"checked":""}>Soy organizador de eventos o agencia</label></div>`;
   }else if(seg==="bar"){
     h=`<div class="qbox"><b>¿Cuántas fechas?</b>${chips("qs-freq",FREQ,ST.freq)}<small id="qs-freq-n"></small></div>`;
   }else if(seg==="gob"){
-    h=`<div class="qbox"><b>Para instituciones</b><small>Te enviamos una <strong>proforma formal con RUC</strong>, detalle del IVA, rider técnico y plazo de validez. La forma de pago se coordina según el proceso de contratación de tu institución.</small><input type="text" id="qs-org" placeholder="Nombre de la institución (opcional)" value="${ST.org.replace(/"/g,"&quot;")}"></div>`;
+    h=`<div class="qbox"><b>Para instituciones</b><small>Contratación por el portal de Compras Públicas (régimen especial para actividad artística); somos proveedor habilitado en el RUP. Te enviamos una <strong>proforma con RUC, rider técnico y validez de 30 días</strong>. Pago contra factura y acta; si el pliego prevé anticipo, se aplica.</small><input type="text" id="qs-org" placeholder="Nombre de la institución (opcional)" value="${ST.org.replace(/"/g,"&quot;")}"></div>`;
   }
   box.innerHTML=h;
   box.querySelectorAll("#qs-kind button").forEach(b=>b.onclick=()=>{ST.kind=ST.kind===b.dataset.v?"":b.dataset.v;box.querySelectorAll("#qs-kind button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===ST.kind));const m=$("#qs-mom");if(m)m.hidden=ST.kind!=="boda";calc()});
   box.querySelectorAll("#qs-mom button").forEach(b=>b.onclick=()=>{const m=b.dataset.m;ST.mom.has(m)?ST.mom.delete(m):ST.mom.add(m);b.setAttribute("aria-pressed",ST.mom.has(m));calc()});
   const pl=$("#qs-plan");if(pl)pl.onchange=()=>{ST.planner=pl.checked;calc()};
   box.querySelectorAll("#qs-freq button").forEach(b=>b.onclick=()=>{ST.freq=b.dataset.v;box.querySelectorAll("#qs-freq button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===ST.freq));calc()});
-  const og=$("#qs-org");if(og)og.oninput=()=>{ST.org=og.value};
+  const og=$("#qs-org");if(og)og.oninput=()=>{ST.org=og.value};const co=$("#qs-co");if(co)co.oninput=()=>{ST.company=co.value};
 }
 const durTxt2=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return H+" h"+(M?" "+M:"")};
 function blocks(h){if(h<=1.5)return null;const n=Math.ceil(h/1.5);return n+" bloques de "+durTxt2(h/n)+" aprox., con pausas cortas"}
@@ -2725,13 +2739,18 @@ window.extraQuoteLines=(seg,h)=>{const L=[];const b=blocks(h);if(b)L.push(["Cóm
   if(seg==="evento"&&ST.kind)L.push(["Evento",KINDS[ST.kind]+(ST.kind==="boda"&&ST.mom.size?" · "+[...ST.mom].join(", "):"")]);
   if(seg==="bar"&&ST.freq!=="una")L.push(["Fechas",FREQ[ST.freq]+" · precio de paquete a convenir"]);
   if(seg==="bar"&&ST.freq==="una")L.push(["Fechas","Precio por una fecha"]);
-  L.push(["IVA","Se detalla en la proforma o factura"]);
+  if($("#q-city").value==="air")L.push(["Pasajes, hospedaje y viáticos","Se cotizan aparte"]);
+  L.push(["Factura","Incluida · sin IVA (RIMPE)"]);
   return L};
 window.fmtDateLong=k=>{if(!k)return "por definir";const d=new Date(k+"T12:00");return d.toLocaleDateString("es-EC",{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
 window.waIntro=seg=>seg==="gob"?"Hola The Hits, solicito una proforma para un evento institucional.":(seg==="bar"&&ST.freq!=="una"?"Hola The Hits, quiero una propuesta de música en vivo para mi local.":"Hola The Hits, quiero reservar un show.");
 window.extraWaLines=()=>{const seg=segNow(),o=[];
   if(seg==="gob"&&ST.org.trim())o.push("Institución: "+ST.org.trim());
-  if(seg==="gob")o.push("Necesito: proforma con RUC, IVA, rider técnico y validez de la oferta.");
+  if(seg==="gob")o.push("Necesito: proforma con RUC, rider técnico y validez de la oferta.");
+  if(seg==="corp"&&ST.company.trim())o.push("Empresa: "+ST.company.trim());
+  if(seg==="corp"&&ST.planner)o.push("Soy organizador de eventos / agencia.");
+  if($("#q-city").value==="air")o.push("Ciudad: Galápagos u otra ciudad en avión (cotizar pasajes y viáticos).");
+  if($("#q-city").value==="out")o.push("Ciudad: fuera de Quito, por carretera.");
   if(seg==="evento"&&ST.kind)o.push("Tipo de evento: "+KINDS[ST.kind]);
   if(seg==="evento"&&ST.kind==="boda"&&ST.mom.size)o.push("Momentos: "+[...ST.mom].join(", "));
   if(seg==="evento"&&ST.planner)o.push("Soy wedding planner / organizador de eventos.");
@@ -2745,9 +2764,13 @@ window.afterCalc=()=>{renderSub();const seg=segNow();
   if(sh&&sh.dataset.v==="rep"){const n=Math.round(h*60/4.5);$("#q-show-d").textContent=`Elige uno o varios géneros y la banda arma el set: para ${durTxt2(h)} son unas ${n} canciones.`}
   // textos y botones según el tipo de cliente
   const send=$("#q-send"),pay=$("#q-pay"),note=$("#q-note");
-  if(seg==="gob"){send.textContent="Solicitar proforma por WhatsApp";pay.hidden=true;note.textContent="Valor referencial por show. La proforma oficial incluye RUC, IVA, rider técnico y plazo de validez. La forma de pago se coordina con el proceso de contratación de tu institución."}
-  else if(seg==="bar"&&ST.freq!=="una"){send.textContent="Pedir propuesta por WhatsApp";pay.hidden=true;note.textContent="Precio de referencia por una fecha. Para varias fechas te enviamos una propuesta de paquete."}
-  else{send.textContent="Reservar por WhatsApp";pay.hidden=false;note.textContent="Precio referencial con instrumentos propios. La propuesta final se confirma según lugar, horario y requerimientos técnicos. La fecha se separa con un anticipo del 50 %."}
+  const NOTES={
+    gob:["Solicitar proforma por WhatsApp",true,"Valor referencial por show de 1 h 30 y tiempo adicional. Contratación por Compras Públicas: proforma con RUC, rider técnico y validez de 30 días. Pago contra factura y acta de entrega-recepción."],
+    bar:["Reservar por WhatsApp",true,"Acuerdo por WhatsApp. Se paga al finalizar el show, en efectivo o por transferencia, con factura. Si el local cancela con menos de 48 horas, reconoce el 50 %."],
+    evento:["Reservar por WhatsApp",false,"Contrato escrito y factura. 50 % de anticipo a la firma para separar la fecha y 50 % hasta 48 horas antes. Con más de 30 días de aviso puedes reprogramar una vez sin costo."],
+    corp:["Reservar por WhatsApp",false,"Contrato escrito y factura. 50 % de anticipo a la firma para separar la fecha y 50 % hasta 48 horas antes. Con más de 30 días de aviso puedes reprogramar una vez sin costo."]};
+  const N=NOTES[seg]||NOTES.evento;send.textContent=N[0];pay.hidden=N[1];note.textContent=N[2];
+  if(seg==="bar"&&ST.freq!=="una"){send.textContent="Pedir propuesta por WhatsApp";note.textContent="Precio de referencia por una fecha. Para varias fechas te enviamos una propuesta de paquete con un pequeño ajuste. Se paga al final de cada show."}
   const fn=$("#qs-freq-n");if(fn)fn.textContent=ST.freq==="una"?"":"Te mostramos el precio de una fecha. El precio del paquete lo acordamos contigo.";
 };
 // salto rápido de mes
@@ -2755,7 +2778,7 @@ window.syncMJ=()=>{const sel=$("#mjump");if(!sel)return;if(!sel.options.length){
   sel.onchange=()=>{const [y,m]=sel.value.split("-").map(Number);view=new Date(y,m,1);renderCal()}}
   sel.value=view.getFullYear()+"-"+view.getMonth()};
 // resumen en PDF
-function pdf(){calc();const seg=segNow();const segName={bar:"Bar / Restaurante",evento:"Corporativo · Bodas · Fiestas privadas",gob:"Institucional · Municipal · Gubernamental"}[seg];
+function pdf(){calc();const seg=segNow();const segName={bar:"Bar / Restaurante / Plaza",evento:"Boda / Evento privado",corp:"Empresa / Marca / Hotel",gob:"Institución pública / Municipio"}[seg];
   const st=$("#q-time").value||"—",h=+$("#q-h").value;const esc=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const rows=[...$$("#q-lines > div")].map(d=>{const sp=d.querySelectorAll("span");return `<tr><td>${esc(sp[0]?.textContent||"")}</td><td class="r">${esc(sp[1]?.textContent||"")}</td></tr>`}).join("");
   const extra=window.extraWaLines().map(x=>`<li>${esc(x)}</li>`).join("");
@@ -2765,7 +2788,7 @@ function pdf(){calc();const seg=segNow();const segName={bar:"Bar / Restaurante",
   <h2>Evento</h2><table><tr><td>Tipo</td><td class="r">${esc(segName)}</td></tr>${seg==="gob"&&ST.org?`<tr><td>Institución</td><td class="r">${esc(ST.org)}</td></tr>`:""}<tr><td>Fecha</td><td class="r">${esc(fmtDateLong($("#q-date").value))}</td></tr><tr><td>Horario</td><td class="r">${esc(st)} · ${esc(durTxt2(h))} de música</td></tr><tr><td>Lugar</td><td class="r">${esc($("#q-place").value.trim()||"Por definir")} (${$("#q-city").value==="out"?"fuera de Quito":"Quito y valles"})</td></tr></table>
   <h2>Show y valores</h2><table>${rows}<tr class="tot"><td>Total referencial</td><td class="r">${esc($("#q-total").textContent)}</td></tr></table>
   ${extra?`<h2>Detalles</h2><ul>${extra}</ul>`:""}
-  <p class="n">Valor referencial generado en thehitsband.github.io. ${seg==="gob"?"La proforma oficial con RUC, IVA, rider técnico y plazo de validez se envía por WhatsApp o correo.":"La propuesta final se confirma según lugar, horario y requerimientos técnicos. El IVA se detalla en la proforma o factura."}<br>Contacto: WhatsApp +593 99 531 3790 · rphon1@gmail.com</p>
+  <p class="n">Valor referencial generado en thehitsband.github.io. ${seg==="gob"?"La proforma oficial con RUC, rider técnico y validez de 30 días se envía por WhatsApp o correo.":"La propuesta final se confirma según lugar, horario y requerimientos técnicos. Se emite factura (RIMPE, sin IVA)."}<br>Contacto: WhatsApp +593 99 531 3790 · thehitsband.oficial@gmail.com · thehitsband.github.io</p>
   <button onclick="print()" style="margin-top:16px;padding:12px 18px;font-size:15px">Guardar como PDF / Imprimir</button><script>setTimeout(()=>print(),400)<\/script></body></html>`;
   const w=window.open("","_blank");if(w){w.document.open();w.document.write(html);w.document.close()}else{const b=new Blob([html],{type:"text/html"});location.href=URL.createObjectURL(b)}}
 const pb=$("#q-pdf");if(pb)pb.addEventListener("click",pdf);
@@ -2774,6 +2797,55 @@ window.openQuote=()=>{location.hash="#/arma"};
 // al cambiar tipo de evento: refrescar opciones
 $$("#q-seg button").forEach(b=>b.addEventListener("click",()=>{curSeg=null;setTimeout(()=>calc(),0)}));
 syncMJ();calc();
+})();
+</script>
+<style>
+.ytf{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.ytf button{border:1px solid #d9d9d5;background:#fff;border-radius:999px;padding:9px 16px;font:600 .92rem "Inter",sans-serif;color:#0d0d0d;cursor:pointer}
+.ytf button[aria-pressed=true]{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
+.ytg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.ytc{all:unset;cursor:pointer;display:grid;gap:8px}
+.ytc .th{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111}
+.ytc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.ytc:hover img,.ytc:focus-visible img{transform:scale(1.04)}
+.ytc .pl{position:absolute;inset:0;display:grid;place-items:center}
+.ytc .pl i{width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.ytc .pl i::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.ytc .tg{position:absolute;left:10px;top:10px;background:#d8402f;color:#fff;font:700 .66rem "IBM Plex Mono",monospace;text-transform:uppercase;padding:3px 7px;border-radius:6px}
+.ytc b{font:800 1rem/1.25 "Inter",sans-serif;color:#0d0d0d}
+.ytc small{font:400 .84rem "Inter",sans-serif;color:#6b6b68;margin-top:-4px}
+.ytm{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px}
+.ytm.on{display:flex}
+.ytm .bx{width:min(1000px,100%)}
+.ytm .fr{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.ytm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytm .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#fff;font:600 .95rem "Inter",sans-serif}
+.ytm .bar a,.ytm .bar button{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 14px;font:600 .88rem "Inter",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ytm .bar .nav{display:flex;gap:8px}
+#q-dossier{margin-top:8px}
+.ns-card.dark h3{font-size:1.25rem;line-height:1.3}
+</style>
+<div class="ytm" id="ytm" role="dialog" aria-modal="true" aria-label="Video de The Hits"><div class="bx"><div class="fr" id="ytfr"></div><div class="bar"><span id="ytt"></span><span class="nav"><button type="button" id="ytprev" aria-label="Video anterior">‹</button><button type="button" id="ytnext" aria-label="Video siguiente">›</button><a id="ytgo" href="#" target="_blank" rel="noopener">Ver en YouTube</a><button type="button" id="ytx">Cerrar ✕</button></span></div></div></div>
+<script>
+(()=>{
+const V=[{"c": "en vivo", "id": "VAXd90B4PfQ", "t": "Show en vivo · Bongo Bar", "d": "Santa Cruz, Galápagos"}, {"c": "en vivo", "id": "EH1mdTa94F0", "t": "The Rock Show", "d": "San Cristóbal, Galápagos · Centro de Interpretación"}, {"c": "en vivo", "id": "xtidDIkN27o", "t": "Live Rock Show · El Barquero", "d": "San Cristóbal, Galápagos"}, {"c": "en vivo", "id": "EpPC59cJdcs", "t": "Pool Party", "d": "San Cristóbal, Galápagos · 2024"}, {"c": "en vivo", "id": "-wPH8aId620", "t": "Midori · show acústico en vivo", "d": "Galápagos"}, {"c": "en vivo", "id": "r3AK9lorz1M", "t": "Midori · momentos del show acústico", "d": "Galápagos"}, {"c": "tributos", "id": "RwBFBKV_-0A", "t": "Tributo a The Beatles", "d": "Clips del show"}, {"c": "tributos", "id": "tPZfIs_Yn7c", "t": "Tributo a Paul McCartney", "d": ""}, {"c": "tributos", "id": "CW2QZ-qvUuw", "t": "Tributo a Maná", "d": ""}, {"c": "tributos", "id": "x6WNsIO-Rqo", "t": "Tributo a Luis Miguel", "d": ""}, {"c": "tributos", "id": "KlIwr8tVvH8", "t": "Tributo a Maroon 5", "d": ""}, {"c": "tributos", "id": "1GiaTZ8yZ98", "t": "Tributo a Ricardo Arjona", "d": "Con Yo Me Llamo Ricardo Arjona · 2024"}, {"c": "covers", "id": "mOFxQowMLxw", "t": "Sultans of Swing", "d": "Dire Straits"}, {"c": "covers", "id": "wwgDURzCojk", "t": "Sultans of Swing · clip 2", "d": "Dire Straits"}, {"c": "covers", "id": "mJf7XgshjP0", "t": "Come Together", "d": "The Beatles"}, {"c": "covers", "id": "S7lHOUWdwVE", "t": "Roadhouse Blues", "d": "The Doors"}, {"c": "covers", "id": "ee_i3NQmQw4", "t": "Chica de Humo", "d": "Emmanuel"}, {"c": "covers", "id": "KbcxtTHasCA", "t": "Corazón Partío", "d": "Alejandro Sanz"}, {"c": "covers", "id": "l7StCgdUB8c", "t": "Nada es Igual", "d": "Lasso"}, {"c": "covers", "id": "D_mXDUBKCb0", "t": "Tengo Ganas", "d": "Andrés Cepeda"}, {"c": "covers", "id": "mNlLH5wiWtA", "t": "Todos Tenemos un Amor", "d": "La Mosca Tse-Tse"}, {"c": "covers", "id": "eqDyjdM3TcI", "t": "Caraluna · acústico", "d": "Bacilos"}, {"c": "covers", "id": "eb4fZ1eIoho", "t": "Pa' Maite", "d": "Carlos Vives"}, {"c": "covers", "id": "fl4rLVJbmNI", "t": "La Mujer que Bota Fuego", "d": "Cover"}, {"c": "covers", "id": "l54TDrIu0rE", "t": "Cómo Te Voy a Olvidar · parte 1", "d": "Los Ángeles Azules"}, {"c": "covers", "id": "0c0dGtbHH64", "t": "Cómo Te Voy a Olvidar · parte 2", "d": "Los Ángeles Azules"}];
+const g=document.getElementById("ytg"),f=document.getElementById("ytf"),m=document.getElementById("ytm"),fr=document.getElementById("ytfr");if(!g)return;
+let cat="all",list=V,cur=-1;
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){list=cat==="all"?V:V.filter(v=>v.c===cat);
+  g.innerHTML=list.map((v,i)=>`<button class="ytc" type="button" data-i="${i}"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="tg">${v.c}</span><span class="pl"><i></i></span></span><b>${esc(v.t)}</b>${v.d?`<small>${esc(v.d)}</small>`:""}</button>`).join("");
+  g.querySelectorAll(".ytc").forEach(b=>b.onclick=()=>open(+b.dataset.i))}
+function open(i){cur=(i+list.length)%list.length;const v=list[cur];
+  fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  document.getElementById("ytt").textContent=v.t;document.getElementById("ytgo").href="https://www.youtube.com/watch?v="+v.id;
+  m.classList.add("on");document.body.style.overflow="hidden"}
+function close(){m.classList.remove("on");fr.innerHTML="";document.body.style.overflow=""}
+document.getElementById("ytx").onclick=close;m.addEventListener("click",e=>{if(e.target===m)close()});
+document.getElementById("ytprev").onclick=()=>open(cur-1);document.getElementById("ytnext").onclick=()=>open(cur+1);
+addEventListener("keydown",e=>{if(!m.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")open(cur+1);if(e.key==="ArrowLeft")open(cur-1)});
+addEventListener("hashchange",close);
+f.querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+render();
 })();
 </script>
 </body></html>
