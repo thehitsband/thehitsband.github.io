@@ -2999,4 +2999,10 @@ window.__stopMetro=stop;
 const chk=()=>{const on=document.querySelector(".screen.on");if(!on||on.dataset.screen!=="estudio")stop()};addEventListener("hashchange",()=>setTimeout(chk,50));setInterval(chk,400);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});})();
 </script>
+<style>
+/* buscador del setlist: texto siempre visible */
+#f-q,#st-q{color:#0d0d0d!important;-webkit-text-fill-color:#0d0d0d!important;background:#fff!important;caret-color:#d8402f;color-scheme:light;border:1px solid #d9d9d5!important}
+#f-q::placeholder,#st-q::placeholder{color:#8a8a86!important;-webkit-text-fill-color:#8a8a86!important;opacity:1}
+#f-q:focus,#st-q:focus{outline:2px solid #0d0d0d;outline-offset:1px}
+</style>
 </body></html>
