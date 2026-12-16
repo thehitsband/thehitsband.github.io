@@ -2848,7 +2848,7 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 function render(){list=cat==="all"?V:V.filter(v=>v.c===cat);
   g.innerHTML=list.map((v,i)=>`<button class="ytc" type="button" data-i="${i}"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="tg">${v.c}</span><span class="pl"><i></i></span></span><b>${esc(v.t)}</b>${v.d?`<small>${esc(v.d)}</small>`:""}</button>`).join("");
   g.querySelectorAll(".ytc").forEach(b=>b.onclick=()=>open(+b.dataset.i))}
-function hush(){try{const a=window.__radioA;if(a&&!a.paused){const b=document.getElementById("r-play");b?b.click():a.pause();if(!a.paused)a.pause()}}catch(e){}
+function hush(){try{window.__stopMetro&&__stopMetro()}catch(e){}try{const a=window.__radioA;if(a&&!a.paused){const b=document.getElementById("r-play");b?b.click():a.pause();if(!a.paused)a.pause()}}catch(e){}
   try{if(typeof G!=="undefined"&&G.playing&&!G.paused){const p=document.getElementById("g-play");if(p&&!p.disabled)p.click()}}catch(e){}
   try{const x=document.getElementById("itn-x");if(x&&x.offsetParent)x.click()}catch(e){}
   document.querySelectorAll("audio,video").forEach(m=>{try{m.pause()}catch(e){}})}
@@ -2992,4 +2992,11 @@ dialog#dlg{overflow:hidden}
 #dlg ::selection{background:#f1e7d6;color:#0d0d0d}
 @media (max-width:700px){#dlg .body{padding:22px 24px 26px 20px}}
 </style>
+<script>
+// el metrónomo del Cancionero se apaga al salir de esa sección o al abrir un video
+(()=>{const stop=()=>{const b=document.getElementById("mt-go");if(b&&/Detener/.test(b.textContent))b.click()};
+window.__stopMetro=stop;
+const chk=()=>{const on=document.querySelector(".screen.on");if(!on||on.dataset.screen!=="estudio")stop()};addEventListener("hashchange",()=>setTimeout(chk,50));setInterval(chk,400);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});})();
+</script>
 </body></html>
