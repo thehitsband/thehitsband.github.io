@@ -1735,7 +1735,7 @@ body.pv .abar{transform:translate(-50%,140%)!important}
       <div class="two"><a class="btn ghost" href="#/arma" id="dr-det">Cotización detallada</a><button class="btn ghost" id="dr-re">Empezar de nuevo</button></div>
     </section>
   </div>
-  <ul class="dr-proof"><li><b>2013</b>en escenarios</li><li><b>137</b>canciones</li><li><b>RUC</b>factura</li><li><b>100%</b>en vivo</li></ul>
+  <ul class="dr-proof"><li><b>2013</b>en escenarios</li><li><b>865</b>canciones</li><li><b>RUC</b>factura</li><li><b>100%</b>en vivo</li></ul>
 </aside>
 <footer><div class="wrap"><span>© The Hits · Desde 2013 · <a href="#/faq" style="color:inherit">Preguntas frecuentes</a> · <a href="#/dossier" style="color:inherit">Dossier</a></span><span>Dirección general: Rafael Pacheco · <button class="mgr-lk" id="mgr-lk" type="button">🔒 Acceso manager</button></span></div></footer>
 
@@ -2844,7 +2844,7 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 function render(){list=cat==="all"?V:V.filter(v=>v.c===cat);
   g.innerHTML=list.map((v,i)=>`<button class="ytc" type="button" data-i="${i}"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="tg">${v.c}</span><span class="pl"><i></i></span></span><b>${esc(v.t)}</b>${v.d?`<small>${esc(v.d)}</small>`:""}</button>`).join("");
   g.querySelectorAll(".ytc").forEach(b=>b.onclick=()=>open(+b.dataset.i))}
-function open(i){cur=(i+list.length)%list.length;const v=list[cur];
+function open(i){cur=(i+list.length)%list.length;const v=list[cur];if(window.top!==window){window.open("https://www.youtube.com/watch?v="+v.id,"_blank","noopener");return}
   fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   document.getElementById("ytt").textContent=v.t;document.getElementById("ytgo").href="https://www.youtube.com/watch?v="+v.id;
   m.classList.add("on");document.body.style.overflow="hidden"}
