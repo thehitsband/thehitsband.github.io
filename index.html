@@ -1832,7 +1832,7 @@ function openM(id){
   $("#dlg-in").innerHTML=`<div class="face"><div class="mfig">${typeof BODY==="function"?BODY(m.id):""}<img class="mhead h-${m.id}" src="video/graf-${m.id}.webp" alt="${m.n}"></div></div><div class="body">
     <span class="eyebrow">${m.role}</span><h3>${m.n}${m.nick?`<br><span style="color:var(--gold);font-size:.55em">«${m.nick}»</span>`:""}</h3>
     ${m.tag?`<p class="mtag">${m.tag}</p>`:""}<p>${m.bio}</p>${m.bio2?`<p>${m.bio2}</p>`:""}
-    ${m.more&&m.more.length?`<ul class="more">${m.more.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+    ${m.more&&m.more.length?`<ul class="mhl">${m.more.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
     ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`:""}
     ${m.pend?`<p class="mpend">Biografía ampliada en camino.</p>`:""}
     ${m.ig?`<a class="btn ghost sm" style="justify-self:start" href="https://instagram.com/${m.ig}" target="_blank" rel="noopener">@${m.ig}</a>`:""}</div>`;
@@ -2974,5 +2974,22 @@ document.querySelectorAll(".dpg").forEach(b=>b.addEventListener("click",()=>open
 .it-top #f-q{flex:1 1 200px}
 .sortset{all:unset;cursor:pointer;display:block;text-align:center;margin:6px 0 4px;padding:8px 12px;border:1px solid currentColor;border-radius:999px;font:600 .82rem Inter,sans-serif;opacity:.9}
 .sortset:hover{opacity:1}
+</style>
+<style>
+/* biografía de músicos: una sola tipografía, lista limpia y scroll dentro del recuadro */
+dialog#dlg{overflow:hidden}
+#dlg .dlg{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#c9c3b8 transparent}
+#dlg .dlg::-webkit-scrollbar{width:8px}
+#dlg .dlg::-webkit-scrollbar-track{background:transparent;margin:26px 0}
+#dlg .dlg::-webkit-scrollbar-thumb{background:#c9c3b8;border-radius:8px;border:2px solid #fff}
+#dlg .body{padding:30px 34px 30px 30px}
+#dlg,#dlg *{font-family:"Inter",sans-serif!important}
+#dlg .eyebrow{font:600 .74rem "Inter",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#8a8a86}
+#dlg dt{font:600 .74rem "Inter",sans-serif!important;letter-spacing:.06em;color:#8a8a86}
+#dlg .mtag{font-size:1.05rem;color:#0d0d0d}
+#dlg .mhl{margin:2px 0;padding:0 0 0 18px;color:#4a4a47;display:grid;gap:4px;font-size:.95rem;line-height:1.5;background:none!important;border:0!important}
+#dlg .mhl li{color:#4a4a47}
+#dlg ::selection{background:#f1e7d6;color:#0d0d0d}
+@media (max-width:700px){#dlg .body{padding:22px 24px 26px 20px}}
 </style>
 </body></html>
