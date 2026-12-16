@@ -2923,9 +2923,9 @@ function upd(){const a=A();if(!a){return}
   const started=!!a.src&&(a.currentTime>0||!a.paused);const home=scr()==="inicio"||scr()==="";
   document.body.classList.toggle("on-precios",scr()==="precios");
   if(!a.paused)closed=false;
-  m.classList.add("on");m.classList.toggle("playing",!a.paused);document.querySelector("#nv .brand")?.classList.toggle("playing",!a.paused);
+  m.classList.toggle("on",!home);const br=document.querySelector("#nv .brand");if(br){br.classList.toggle("playing",!a.paused);br.classList.toggle("home",home)}m.classList.toggle("playing",!a.paused);
   document.getElementById("mini-pp").textContent=a.paused?"▶":"❚❚";document.getElementById("mini-pp").setAttribute("aria-label",a.paused?"Reproducir":"Pausa");
-  const n=document.getElementById("r-now");const tt=document.getElementById("mini-t");if(tt){const txt=(started&&n)?n.textContent:"▶ Escucha a la banda";if(tt.dataset.t!==txt){tt.dataset.t=txt;tt.innerHTML=`<span>${txt}</span>`;tt.classList.toggle("mq",txt.length>22)}}}
+  const n=document.getElementById("r-now");const tt=document.getElementById("mini-t");if(tt){const txt=(started&&n)?n.textContent:"▶ Escucha a la banda";if(tt.dataset.t!==txt){tt.dataset.t=txt;tt.innerHTML=`<span>${txt}&nbsp;&nbsp;·&nbsp;&nbsp;</span><span aria-hidden="true">${txt}&nbsp;&nbsp;·&nbsp;&nbsp;</span>`;tt.classList.add("mq")}}}
 const click=id=>{const b=document.getElementById(id);if(b)b.click();setTimeout(upd,60)};
 document.getElementById("mini-pp").onclick=()=>click("r-play");
 document.getElementById("mini-prev").onclick=()=>click("r-prev");
@@ -3224,4 +3224,12 @@ if(typeof renderSongs==="function")renderSongs();
 @media (max-width:620px){#nv .brand .now b{font-size:.56rem!important}.thmini .eq{display:none!important}.thmini{margin-left:6px!important}}
 </style>
 <style>@media (min-width:900px){.head .lede{max-width:860px!important}}</style>
+<style>
+.thmini{display:none!important}.thmini.on{display:inline-flex!important}
+#nv .brand.home .now{display:none!important}
+#nv .brand .now b{white-space:nowrap}
+#nv .brand .now b.mq{display:inline-flex!important;width:max-content}
+#nv .brand .now b.mq span{display:inline-block;padding-right:0!important;animation:thTick 9s linear infinite}
+@keyframes thTick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+</style>
 </body></html>
