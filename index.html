@@ -3070,7 +3070,8 @@ function pick(list,artist,title,ga,gt){const A=nz(artist),T=nz(title);let best=n
   for(const r of list||[]){const a=nz(ga(r)),t=nz(gt(r));let sc=0;if(a===A)sc+=3;else if(a.includes(A)||A.includes(a))sc+=2;if(t===T)sc+=3;else if(t.includes(T)||T.includes(t))sc+=1;if(sc>bs){bs=sc;best=r}}
   return bs>=2?best:null}
 const inflight={};
-async function meta(i){const s=SONGS[i];const k=nz(s[0]+"|"+s[1]);if(MEMO[k])return MEMO[k];if(inflight[k])return inflight[k];
+const fresh=m=>{if(!m||!m.p)return !!m;const x=/exp=(\d+)/.exec(m.p);return !x||(+x[1]*1000-Date.now())>60000};
+async function meta(i,force){const s=SONGS[i];const k=nz(s[0]+"|"+s[1]);if(MEMO[k]&&!force&&fresh(MEMO[k]))return MEMO[k];if(force||(MEMO[k]&&!fresh(MEMO[k])))delete MEMO[k];if(inflight[k])return inflight[k];
   return inflight[k]=(async()=>{let m=null;
     try{const q=encodeURIComponent(`artist:"${s[1]}" track:"${s[0]}"`);let d=await jsonp("https://api.deezer.com/search?q="+q+"&limit=8");
       if(!d||!d.data||!d.data.length)d=await jsonp("https://api.deezer.com/search?q="+encodeURIComponent(s[0]+" "+s[1])+"&limit=8");
@@ -3099,13 +3100,19 @@ function ui(){document.querySelectorAll("#songs .cv.play,#songs .cv.load").forEa
 function stop(){au.pause();cancelAnimationFrame(raf);const b=document.querySelector(`#songs .cv[data-i="${cur}"]`);cur=null;if(b){b.classList.remove("play","load");b.querySelector(".ring").style.removeProperty("--p")}ui()}
 function tick(){const e=au.currentTime-t0;const b=document.querySelector(`#songs .cv[data-i="${cur}"]`);if(b)b.querySelector(".ring").style.setProperty("--p",Math.min(100,e/LEN*100));
   if(e>=LEN-1.2)au.volume=Math.max(0,(LEN-e)/1.2);if(e>=LEN||au.ended){stop();return}raf=requestAnimationFrame(tick)}
-async function play(i,btn){if(cur===i){stop();return}stop();hushAll();cur=i;btn.classList.add("load");const row=btn.closest(".song");if(row)row.classList.add("pv");
-  const m=await meta(i);if(cur!==i)return;paint(btn,m);btn.classList.remove("load");
-  if(!m||!m.p){cur=null;row&&row.classList.remove("pv");btn.classList.remove("play");const n=document.getElementById("pvn");if(n)n.textContent=`No encontramos una vista previa de «${SONGS[i][0]}». Igual la podemos tocar.`;return}
-  au.src=m.p;au.volume=1;try{await au.play()}catch(e){cur=null;row&&row.classList.remove("pv");return}
-  // el fragmento oficial suele ser el coro o la parte más conocida
+const SILENT="data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
+async function play(i,btn,retry){if(cur===i&&!retry){stop();return}if(!retry){stop();hushAll()}cur=i;btn.classList.add("load");const row=btn.closest(".song");if(row)row.classList.add("pv");
+  const s=SONGS[i],k=nz(s[0]+"|"+s[1]);const ready=MEMO[k]&&MEMO[k].p&&fresh(MEMO[k]);
+  // en celulares el audio solo puede arrancar dentro del toque: lo desbloqueamos ya
+  if(!ready&&!retry){try{au.src=SILENT;au.volume=0;au.play().catch(()=>{})}catch(e){}}
+  const m=ready?MEMO[k]:await meta(i,retry);if(cur!==i)return;paint(btn,m);btn.classList.remove("load");
+  const n=document.getElementById("pvn");
+  if(!m||!m.p){cur=null;row&&row.classList.remove("pv");btn.classList.remove("play");if(n)n.textContent=`No encontramos una vista previa de «${s[0]}». Igual la podemos tocar.`;return}
+  au.src=m.p;au.volume=1;au.currentTime=0;
+  try{await au.play()}catch(e){if(!retry){return play(i,btn,true)}cur=null;row&&row.classList.remove("pv");btn.classList.remove("play");if(n)n.textContent="Toca otra vez la portada para escuchar.";return}
   t0=au.currentTime;btn.classList.add("play");raf=requestAnimationFrame(tick);
-  const n=document.getElementById("pvn");if(n)n.innerHTML=`Sonando 15 s de «${SONGS[i][0]}» · ${SONGS[i][1]} · vista previa de ${m.src}${m.l?` · <a href="${m.l}" target="_blank" rel="noopener">escuchar completa</a>`:""}`}
+  if(n)n.innerHTML=`Sonando 15 s de «${s[0]}» · ${s[1]} · vista previa de ${m.src}${m.l?` · <a href="${m.l}" target="_blank" rel="noopener">escuchar completa</a>`:""}`}
+au.addEventListener("error",()=>{if(cur==null||au.src.startsWith("data:"))return;const i=cur;const b=document.querySelector(`#songs .cv[data-i="${i}"]`);if(b&&!au.__ret){au.__ret=true;play(i,b,true).finally(()=>{au.__ret=false})}});
 document.addEventListener("click",e=>{const b=e.target.closest("#songs .cv");if(!b)return;e.preventDefault();e.stopPropagation();play(+b.dataset.i,b)},true);
 // al salir del setlist o abrir otro audio, se detiene
 setInterval(()=>{if(cur==null)return;const on=document.querySelector(".screen.on");if(!on||on.dataset.screen!=="precios"||!location.hash.includes("repertorio"))stop()},500);
