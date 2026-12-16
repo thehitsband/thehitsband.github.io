@@ -1539,7 +1539,7 @@ body.pv .abar{transform:translate(-50%,140%)!important}
 </div></section></div>
 <div class="screen" data-screen="precios"><div class="sbar wrap"><span class="navb"><button class="back" type="button" onclick="goBack()">← Atrás</button><a class="homel" href="#/">Inicio</a></span></div>
 <section id="precios" class="arma"><div class="wrap">
-  <div class="head"><span class="eyebrow">Arma tu show</span><h2>Tu show, a tu medida.</h2><p class="lede">El evento, la música, la fecha y los detalles. El precio se calcula en vivo mientras armas.</p></div>
+  <div class="head"><span class="eyebrow">Arma tu show</span><h2>Tu show, a&nbsp;tu&nbsp;medida.</h2><p class="lede">El evento, la música, la fecha y los detalles. El precio se calcula en vivo mientras&nbsp;armas.</p></div>
   <nav class="asteps" aria-label="Pasos"><a href="#/arma/evento" data-s="evento"><i>1</i><span>Formato</span></a><a href="#/arma/calendario" data-s="calendario"><i>2</i><span>Fecha</span></a><a href="#/arma/repertorio" data-s="repertorio"><i>3</i><span>Setlist</span></a><a href="#/arma/cotizar" data-s="cotizar"><i>4</i><span>Tu show</span></a></nav>
   <div class="aview" id="aview"><div class="aform" id="qform">
   <section class="astep" id="evento"><header><i>01</i><h3>Evento y formato</h3></header>
@@ -1855,7 +1855,7 @@ const norm=x=>x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 $("#f-q").addEventListener("input",e=>{q=norm(e.target.value);art="";renderSongs()});
 let shown=80;
 let sortBy="sug";const ALPHA=(a,b)=>a.localeCompare(b,"es",{sensitivity:"base",ignorePunctuation:true});
-function rowsNow(){const r=SONGS.map((s,i)=>({s,i})).filter(({s})=>(gen==="Todos"||s[2]===gen)&&(lang==="all"||(lang==="AUD"?s[4]:s[3]===lang))&&(scope==="all"||(scope==="rep"?s[5]:!s[5]))&&(!art||s[1]===art)&&(!q||norm(s[0]+" "+s[1]).includes(q)));
+function rowsNow(){const r=SONGS.map((s,i)=>({s,i})).filter(({s})=>(gen==="Todos"||s[2]===gen)&&(lang==="all"||(lang==="AUD"?s[4]:s[3]===lang))&&(scope==="all"||(scope==="rep"?s[5]:!s[5]))&&(!art||s[1]===art)&&(!window.__lockArts||window.__lockArts.includes(s[1]))&&(!q||norm(s[0]+" "+s[1]).includes(q)));
   if(sortBy==="song")r.sort((a,b)=>ALPHA(a.s[0],b.s[0])||ALPHA(a.s[1],b.s[1]));else if(sortBy==="art")r.sort((a,b)=>ALPHA(a.s[1],b.s[1])||ALPHA(a.s[0],b.s[0]));return r}
 function renderSongs(more){
   if(!more)shown=80;
@@ -1864,7 +1864,7 @@ function renderSongs(more){
   $("#f-art").innerHTML=(gen!=="Todos"||q)&&arts.length>1?`<span class="l">Artistas</span>`+arts.sort((a,b)=>a.localeCompare(b)).map(a=>`<button class="achip ${a===art?"on":""}" data-a="${a.replace(/"/g,"&quot;")}">${a}</button>`).join(""):(art?`<button class="achip on" data-a="">${art} ✕</button>`:"");
   $$("#f-art .achip").forEach(b=>b.addEventListener("click",()=>{art=art===b.dataset.a?"":b.dataset.a;renderSongs()}));
   $("#songs").innerHTML=rows.slice(0,shown).map(({s,i})=>`
-   <div class="song ${picked.has(i)?"on":""} ${s[4]?"aud":""}"><div class="t"><strong>${s[0]}</strong><span>${s[1]} · ${s[2]}</span></div>
+   <div class="song ${picked.has(i)?"on":""} ${s[4]?"aud":""}" data-i="${i}"><div class="t"><button type="button" class="cv" data-i="${i}" aria-label="Escuchar 15 segundos de ${s[0]}"><span class="ph">♪</span><i class="ring"></i></button><div class="tt"><strong>${s[0]}</strong><span>${s[1]} · ${s[2]}</span></div></div>
    <span class="dur" title="Duración de la versión de estudio">${mmss(s[6])}</span>
    ${s[4]?`<button class="listen" data-id="${s[4]}" aria-label="Escuchar ${s[0]} con la banda">▶ Escuchar</button>`:s[5]?`<span class="rep">En repertorio</span>`:`<span class="req" title="No está en nuestro repertorio: la sacamos para tu fecha">Bajo pedido</span>`}
    <button class="add" data-i="${i}" aria-label="${picked.has(i)?"Quitar":"Agregar"} ${s[0]}">${picked.has(i)?"✓":"+"}</button></div>`).join("")+(rows.length>shown?`<button class="more" id="more">Ver ${Math.min(80,rows.length-shown)} más de ${rows.length-shown}</button>`:"")||'<p class="note" style="padding:12px">No está en la biblioteca, pero igual la podemos preparar: escríbela en los detalles de tu cotización.</p>';
@@ -1872,6 +1872,7 @@ function renderSongs(more){
   $$("#songs .add").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);b.closest(".song").classList.toggle("on");b.textContent=picked.has(i)?"✓":"+";renderDeck()}));
   $$("#songs .listen").forEach(b=>b.addEventListener("click",()=>window.previewSong?previewSong(b.dataset.id,b):playSong(b.dataset.id)));
   const m=$("#more");if(m)m.addEventListener("click",()=>{shown+=80;renderSongs(true)});
+  if(window.__covers)__covers();
 }
 function renderDeck(){
   const ids=[...picked],list=ids.map(i=>SONGS[i]);const n=list.length,sec=list.reduce((a,s)=>a+(s[6]||225),0),req=list.filter(s=>!s[5]).length;
@@ -1881,7 +1882,7 @@ function renderDeck(){
   const es=list.filter(s=>s[3]==="ES").length;$("#ebar").style.width=(n?100*es/n:0)+"%";
   $("#elabel").textContent=n?`${es} en español · ${n-es} en otros idiomas`:"Elige canciones";
   const sets=sec/5400;$("#sfit").textContent=n?(sec<=5400?`Cabe en un show base de 1 h 30 (sobran ${fmtDur(5400-sec)})`:`Equivale a ${durTxt(Math.ceil(sec/1800)/2)} de show en vivo`):"";
-  $("#picked").innerHTML=ids.map(i=>{const s=SONGS[i];return `<li><span>${s[0]} — ${s[1]}</span><em>${mmss(s[6])}</em><button data-i="${i}" aria-label="Quitar">✕</button></li>`}).join("");
+  $("#picked").innerHTML=ids.map(i=>{const s=SONGS[i];return `<li data-i="${i}"><i class="pcv" data-i="${i}"></i><span>${s[0]} — ${s[1]}</span><em>${mmss(s[6])}</em><button data-i="${i}" aria-label="Quitar">✕</button></li>`}).join("");if(window.__coversPicked)__coversPicked();
   $$("#picked button").forEach(b=>b.addEventListener("click",()=>{picked.delete(+b.dataset.i);renderSongs();renderDeck()}));
 }
 $("#f-sort").addEventListener("change",e=>{sortBy=e.target.value;renderSongs()});
@@ -2848,7 +2849,7 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 function render(){list=cat==="all"?V:V.filter(v=>v.c===cat);
   g.innerHTML=list.map((v,i)=>`<button class="ytc" type="button" data-i="${i}"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="tg">${v.c}</span><span class="pl"><i></i></span></span><b>${esc(v.t)}</b>${v.d?`<small>${esc(v.d)}</small>`:""}</button>`).join("");
   g.querySelectorAll(".ytc").forEach(b=>b.onclick=()=>open(+b.dataset.i))}
-function hush(){try{window.__stopMetro&&__stopMetro()}catch(e){}try{const a=window.__radioA;if(a&&!a.paused){const b=document.getElementById("r-play");b?b.click():a.pause();if(!a.paused)a.pause()}}catch(e){}
+function hush(){try{window.__stopPreview&&__stopPreview()}catch(e){}try{window.__stopMetro&&__stopMetro()}catch(e){}try{const a=window.__radioA;if(a&&!a.paused){const b=document.getElementById("r-play");b?b.click():a.pause();if(!a.paused)a.pause()}}catch(e){}
   try{if(typeof G!=="undefined"&&G.playing&&!G.paused){const p=document.getElementById("g-play");if(p&&!p.disabled)p.click()}}catch(e){}
   try{const x=document.getElementById("itn-x");if(x&&x.offsetParent)x.click()}catch(e){}
   document.querySelectorAll("audio,video").forEach(m=>{try{m.pause()}catch(e){}})}
@@ -3005,4 +3006,128 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});})
 #f-q::placeholder,#st-q::placeholder{color:#8a8a86!important;-webkit-text-fill-color:#8a8a86!important;opacity:1}
 #f-q:focus,#st-q:focus{outline:2px solid #0d0d0d;outline-offset:1px}
 </style>
+<style>
+h1,h2{text-wrap:balance}.lede,p{text-wrap:pretty}
+/* tributos: selector completo y sin bordes cortados */
+#q-show-x{padding:3px 2px}
+#q-show-x select{width:100%;box-sizing:border-box;border:1px solid #d9d9d5;border-radius:12px;padding:12px 14px;font:600 16px Inter,sans-serif;background:#fff;color:#0d0d0d;color-scheme:light}
+#q-show-x select option,#q-show-x select optgroup{background:#fff;color:#0d0d0d}
+/* portada y vista previa de 15 s */
+.itunes .song .t{display:flex!important;align-items:center;gap:10px;min-width:0}
+.itunes .song .tt{min-width:0;flex:1}
+.itunes .song .tt strong,.itunes .song .tt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song .cv{all:unset;position:relative;flex:0 0 40px;width:40px;height:40px;border-radius:6px;background:#ecebe6 center/cover no-repeat;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.song .cv .ph{font-size:.9rem;color:#8a8a86}
+.song .cv.has .ph{opacity:0}
+.song .cv::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:.8rem;background:rgba(13,13,13,.45);border-radius:6px;opacity:0;transition:opacity .15s}
+.song .cv:hover::after,.song .cv:focus-visible::after{opacity:1}
+.song .cv.play::after{content:"❚❚";opacity:1;background:rgba(13,13,13,.55)}
+.song .cv.load::after{content:"…";opacity:1}
+.song .cv .ring{position:absolute;inset:-3px;border-radius:9px;pointer-events:none;background:conic-gradient(#d8402f calc(var(--p,0)*1%),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;opacity:0}
+.song .cv.play .ring{opacity:1}
+.itunes .song.pv{background:#fbf3e4!important}
+.picked li{display:flex;align-items:center;gap:8px}
+.picked .pcv{flex:0 0 28px;width:28px;height:28px;border-radius:4px;background:#2a2a2a center/cover no-repeat}
+.pvnote{font:400 .74rem Inter,sans-serif;color:#8a8a86;margin:6px 0 0}
+.pvnote a{color:inherit}
+.lockbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#0d0d0d;color:#fff;border-radius:12px;padding:10px 14px;margin:8px 0;font:500 .86rem Inter,sans-serif}
+.lockbar button{all:unset;cursor:pointer;font:700 .8rem Inter,sans-serif;color:#0d0d0d;background:#fff;border-radius:999px;padding:7px 12px}
+</style>
+<script>
+(()=>{
+// ---------- tributos: todos los artistas de la biblioteca ----------
+try{
+  const sel=document.getElementById("q-trib"),vs2=document.getElementById("q-vs2");
+  const cnt={};SONGS.forEach(x=>{cnt[x[1]]=(cnt[x[1]]||0)+1});
+  const mont=ARTS34.slice().sort((a,b)=>a.localeCompare(b,"es"));
+  const extra=Object.keys(cnt).filter(a=>!ARTS34.includes(a)).sort((a,b)=>a.localeCompare(b,"es"));
+  const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const html=`<optgroup label="Tributos ya montados (${mont.length})">${mont.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}</optgroup><optgroup label="Más artistas · bajo pedido (${extra.length})">${extra.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}</optgroup>`;
+  const keep1=sel.value,keep2=vs2.value;sel.innerHTML=html;vs2.innerHTML=html;sel.value=keep1||mont[0];vs2.value=keep2||mont[1];
+  const desc=()=>{const s=getSeg("#q-show");if(s!=="trib"&&s!=="vs")return;const a=[sel.value].concat(s==="vs"?[vs2.value]:[]);const pend=a.filter(x=>!ARTS34.includes(x));
+    const n=ARTS34.length+extra.length;
+    $("#q-show-d").textContent=pend.length?`${pend.join(" y ")}: bajo pedido. Lo preparamos especialmente para tu fecha (se coordina con anticipación). Tenemos ${n} artistas para elegir.`:(s==="vs"?"Los dos ya están montados. Mitad del set cada uno.":`Tributo ya montado: listo para tu fecha. Puedes elegir entre ${n} artistas.`)};
+  sel.addEventListener("change",desc);vs2.addEventListener("change",desc);document.querySelectorAll("#q-show button").forEach(b=>b.addEventListener("click",()=>setTimeout(desc,0)));window.__tribDesc=desc;desc();
+  window.extraWaLinesTrib=()=>{const s=getSeg("#q-show");if(s==="trib"&&!ARTS34.includes(sel.value))return["Tributo bajo pedido: "+sel.value];return[]};
+}catch(e){console.warn("tributos",e)}
+
+// ---------- portadas y vistas previas (Deezer, con respaldo de iTunes) ----------
+const KEY="thmeta2";let MEMO={};try{MEMO=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(MEMO))}catch(e){}};
+const nz=t=>(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+let jn=0;
+function jsonp(url,ms=7000){return new Promise((res,rej)=>{const cb="__thj"+(++jn);const sc=document.createElement("script");let done=false;
+  const end=()=>{done=true;try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove()};
+  window[cb]=d=>{if(done)return;end();res(d)};sc.onerror=()=>{if(done)return;end();rej(new Error("net"))};
+  setTimeout(()=>{if(done)return;end();rej(new Error("timeout"))},ms);
+  sc.src=url+(url.includes("?")?"&":"?")+(url.includes("itunes")?"callback=":"output=jsonp&callback=")+cb;document.head.appendChild(sc)})}
+function pick(list,artist,title,ga,gt){const A=nz(artist),T=nz(title);let best=null,bs=-1;
+  for(const r of list||[]){const a=nz(ga(r)),t=nz(gt(r));let sc=0;if(a===A)sc+=3;else if(a.includes(A)||A.includes(a))sc+=2;if(t===T)sc+=3;else if(t.includes(T)||T.includes(t))sc+=1;if(sc>bs){bs=sc;best=r}}
+  return bs>=2?best:null}
+const inflight={};
+async function meta(i){const s=SONGS[i];const k=nz(s[0]+"|"+s[1]);if(MEMO[k])return MEMO[k];if(inflight[k])return inflight[k];
+  return inflight[k]=(async()=>{let m=null;
+    try{const q=encodeURIComponent(`artist:"${s[1]}" track:"${s[0]}"`);let d=await jsonp("https://api.deezer.com/search?q="+q+"&limit=8");
+      if(!d||!d.data||!d.data.length)d=await jsonp("https://api.deezer.com/search?q="+encodeURIComponent(s[0]+" "+s[1])+"&limit=8");
+      const r=pick(d&&d.data,s[1],s[0],x=>x.artist&&x.artist.name,x=>x.title);
+      if(r)m={c:(r.album&&(r.album.cover_medium||r.album.cover))||(r.artist&&r.artist.picture_medium)||"",p:r.preview||"",l:r.link||"",src:"Deezer"}}catch(e){}
+    if(!m||!m.p){try{const d=await jsonp("https://itunes.apple.com/search?entity=song&limit=8&term="+encodeURIComponent(s[0]+" "+s[1]));
+      const r=pick(d&&d.results,s[1],s[0],x=>x.artistName,x=>x.trackName);
+      if(r)m={c:(m&&m.c)||(r.artworkUrl100||"").replace("100x100bb","200x200bb"),p:r.previewUrl||"",l:r.trackViewUrl||"",src:"Apple Music"}}catch(e){}}
+    MEMO[k]=m||{n:1};if(m)save();delete inflight[k];return MEMO[k]})()}
+// cola suave para no saturar
+const Q=[];let running=0;const MAXC=3;
+function enqueue(i,cb){Q.push([i,cb]);pump()}
+function pump(){while(running<MAXC&&Q.length){const [i,cb]=Q.shift();running++;meta(i).then(cb).catch(()=>{}).finally(()=>{running--;setTimeout(pump,120)})}}
+function paint(el,m){if(m&&m.c){el.style.backgroundImage=`url("${m.c}")`;el.classList.add("has")}}
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target;io.unobserve(b);const i=+b.dataset.i;const s=SONGS[i];const k=nz(s[0]+"|"+s[1]);
+  if(MEMO[k]){paint(b,MEMO[k]);return}enqueue(i,m=>paint(b,m))})},{rootMargin:"120px"}):null;
+window.__covers=()=>{document.querySelectorAll("#songs .cv").forEach(b=>{const i=+b.dataset.i,s=SONGS[i],k=nz(s[0]+"|"+s[1]);if(MEMO[k]){paint(b,MEMO[k]);return}if(io)io.observe(b)});
+  if(cur!=null){const b=document.querySelector(`#songs .cv[data-i="${cur}"]`);if(b){b.classList.add("play");b.closest(".song").classList.add("pv")}}};
+window.__coversPicked=()=>{document.querySelectorAll("#picked .pcv").forEach(el=>{const i=+el.dataset.i;enqueue(i,m=>{if(m&&m.c)el.style.backgroundImage=`url("${m.c}")`})})};
+// reproductor de 15 s
+const au=new Audio();au.preload="none";let cur=null,raf=0,t0=0;const LEN=15;
+function hushAll(){try{window.__stopMetro&&__stopMetro()}catch(e){}try{const a=window.__radioA;if(a&&!a.paused){const b=document.getElementById("r-play");b?b.click():a.pause();if(!a.paused)a.pause()}}catch(e){}
+  try{if(typeof G!=="undefined"&&G.playing&&!G.paused){const p=document.getElementById("g-play");if(p&&!p.disabled)p.click()}}catch(e){}
+  try{const x=document.getElementById("itn-x");if(x&&x.offsetParent)x.click()}catch(e){}}
+function ui(){document.querySelectorAll("#songs .cv.play,#songs .cv.load").forEach(b=>{if(+b.dataset.i!==cur){b.classList.remove("play","load");b.style.removeProperty("--p");const r=b.closest(".song");if(r)r.classList.remove("pv")}})}
+function stop(){au.pause();cancelAnimationFrame(raf);const b=document.querySelector(`#songs .cv[data-i="${cur}"]`);cur=null;if(b){b.classList.remove("play","load");b.querySelector(".ring").style.removeProperty("--p")}ui()}
+function tick(){const e=au.currentTime-t0;const b=document.querySelector(`#songs .cv[data-i="${cur}"]`);if(b)b.querySelector(".ring").style.setProperty("--p",Math.min(100,e/LEN*100));
+  if(e>=LEN-1.2)au.volume=Math.max(0,(LEN-e)/1.2);if(e>=LEN||au.ended){stop();return}raf=requestAnimationFrame(tick)}
+async function play(i,btn){if(cur===i){stop();return}stop();hushAll();cur=i;btn.classList.add("load");const row=btn.closest(".song");if(row)row.classList.add("pv");
+  const m=await meta(i);if(cur!==i)return;paint(btn,m);btn.classList.remove("load");
+  if(!m||!m.p){cur=null;row&&row.classList.remove("pv");btn.classList.remove("play");const n=document.getElementById("pvn");if(n)n.textContent=`No encontramos una vista previa de «${SONGS[i][0]}». Igual la podemos tocar.`;return}
+  au.src=m.p;au.volume=1;try{await au.play()}catch(e){cur=null;row&&row.classList.remove("pv");return}
+  // el fragmento oficial suele ser el coro o la parte más conocida
+  t0=au.currentTime;btn.classList.add("play");raf=requestAnimationFrame(tick);
+  const n=document.getElementById("pvn");if(n)n.innerHTML=`Sonando 15 s de «${SONGS[i][0]}» · ${SONGS[i][1]} · vista previa de ${m.src}${m.l?` · <a href="${m.l}" target="_blank" rel="noopener">escuchar completa</a>`:""}`}
+document.addEventListener("click",e=>{const b=e.target.closest("#songs .cv");if(!b)return;e.preventDefault();e.stopPropagation();play(+b.dataset.i,b)},true);
+// al salir del setlist o abrir otro audio, se detiene
+setInterval(()=>{if(cur==null)return;const on=document.querySelector(".screen.on");if(!on||on.dataset.screen!=="precios"||!location.hash.includes("repertorio"))stop()},500);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+window.__stopPreview=stop;
+// nota bajo el buscador
+const top=document.querySelector(".it-top");if(top&&!document.getElementById("pvn")){const p=document.createElement("p");p.className="pvnote";p.id="pvn";p.textContent="Toca la portada de una canción para escuchar 15 segundos y reconocerla.";top.after(p)}
+
+// ---------- el setlist muestra solo los artistas del tributo o versus ----------
+(()=>{const sel=document.getElementById("q-trib"),vs2=document.getElementById("q-vs2");if(!sel)return;
+  const songs=document.getElementById("songs");const bar=document.createElement("div");bar.className="lockbar";bar.hidden=true;songs.before(bar);
+  let off=false,last="";
+  function apply(){const s=getSeg("#q-show");let want=null;
+    if(s==="trib")want=[sel.value];else if(s==="vs")want=[sel.value,vs2.value];
+    const key=(want||[]).join("|")+"|"+off;
+    if(want){const have=want.filter(a=>SONGS.some(x=>x[1]===a));
+      if(have.length&&!off){window.__lockArts=have;const n=SONGS.filter(x=>have.includes(x[1])).length;
+        bar.innerHTML=`<span>Mostrando las <b>${n}</b> canciones de <b>${have.join("</b> y <b>")}</b> para tu ${s==="vs"?"versus":"tributo"}.</span><button type="button">Ver toda la biblioteca</button>`;bar.hidden=false;bar.querySelector("button").onclick=()=>{off=true;apply()}}
+      else{window.__lockArts=null;bar.hidden=!(want.length&&(off||!have.length));
+        bar.innerHTML=off?`<span>Estás viendo toda la biblioteca.</span><button type="button">Ver solo ${want.join(" y ")}</button>`:`<span>Aún no tenemos canciones de ${want.join(" y ")} en la biblioteca: la banda arma el set del tributo contigo.</span>`;
+        const b=bar.querySelector("button");if(b)b.onclick=()=>{off=false;apply()}}}
+    else{window.__lockArts=null;bar.hidden=true}
+    if(key!==last){last=key;if(typeof renderSongs==="function")renderSongs()}}
+  sel.addEventListener("change",()=>{off=false;apply()});vs2.addEventListener("change",()=>{off=false;apply()});
+  document.querySelectorAll("#q-show button").forEach(b=>b.addEventListener("click",()=>{off=false;setTimeout(apply,0)}));
+  setInterval(apply,800);apply();})();
+if(typeof renderSongs==="function")renderSongs();
+})();
+</script>
 </body></html>
